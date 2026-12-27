@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <linearGradient id="invBg" x1="0" y1="0" x2="1200" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#061024"/>
+      <stop offset="100%" stop-color="#0D2145"/>
+    </linearGradient>
+    <linearGradient id="cubeTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" rx="20" fill="url(#invBg)"/>
+  <circle cx="600" cy="360" r="280" fill="#2563EB" fill-opacity="0.16"/>
+  <!-- Connecting Lines -->
+  <g stroke="#38BDF8" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="6 6">
+    <path d="M290 360H910"/>
+    <path d="M600 160V560"/>
+    <path d="M360 220L840 500"/>
+    <path d="M840 220L360 500"/>
+  </g>
+  <!-- Center Isometric Cube -->
+  <g transform="translate(600,350)">
+    <polygon points="0,-118 112,-54 0,10 -112,-54" fill="url(#cubeTop)"/>
+    <polygon points="-112,-54 0,10 0,136 -112,72" fill="#1E3A8A"/>
+    <polygon points="112,-54 0,10 0,136 112,72" fill="#0F2557"/>
+    <polygon points="0,-118 112,-54 0,10 -112,-54" stroke="#93C5FD" stroke-opacity="0.6" stroke-width="1.5"/>
+    <text x="0" y="-44" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">STOCK</text>
+  </g>
+  <!-- Floating Module Cards -->
+  <g font-family="Segoe UI, Inter, Arial, sans-serif">
+    <rect x="96" y="136" width="268" height="122" rx="16" fill="#0F2248" stroke="#60A5FA" stroke-opacity="0.4"/>
+    <circle cx="132" cy="176" r="14" fill="#2563EB"/>
+    <text x="160" y="182" font-size="15" font-weight="700" fill="#FFFFFF">Real-Time Stock Sync</text>
+    <rect x="120" y="206" width="212" height="10" rx="5" fill="#1E3A8A"/>
+    <rect x="120" y="206" width="164" height="10" rx="5" fill="#38BDF8"/>
+    <text x="120" y="238" font-size="11" fill="#94A3B8">Auto-adjust on every sale &amp; purchase</text>
+
+    <rect x="836" y="136" width="268" height="122" rx="16" fill="#FFFFFF"/>
+    <circle cx="872" cy="176" r="14" fill="#0B1733"/>
+    <text x="900" y="182" font-size="15" font-weight="700" fill="#0B1733">Low-Stock Alerts</text>
+    <rect x="860" y="206" width="212" height="10" rx="5" fill="#E2E8F0"/>
+    <rect x="860" y="206" width="102" height="10" rx="5" fill="#2563EB"/>
+    <text x="860" y="238" font-size="11" fill="#64748B">Never miss fast-moving items</text>
+
+    <rect x="96" y="462" width="268" height="122" rx="16" fill="#FFFFFF"/>
+    <circle cx="132" cy="502" r="14" fill="#2563EB"/>
+    <text x="160" y="508" font-size="15" font-weight="700" fill="#0B1733">Supplier Purchases</text>
+    <rect x="120" y="532" width="212" height="10" rx="5" fill="#E2E8F0"/>
+    <rect x="120" y="532" width="176" height="10" rx="5" fill="#0EA5E9"/>
+    <text x="120" y="564" font-size="11" fill="#64748B">Track inward bills &amp; balances</text>
+
+    <rect x="836" y="462" width="268" height="122" rx="16" fill="#0F2248" stroke="#60A5FA" stroke-opacity="0.4"/>
+    <circle cx="872" cy="502" r="14" fill="#38BDF8"/>
+    <text x="900" y="508" font-size="15" font-weight="700" fill="#FFFFFF">Category Tracking</text>
+    <rect x="860" y="532" width="212" height="10" rx="5" fill="#1E3A8A"/>
+    <rect x="860" y="532" width="146" height="10" rx="5" fill="#60A5FA"/>
+    <text x="860" y="564" font-size="11" fill="#94A3B8">HSN, tax slabs, units &amp; SKU groups</text>
+  </g>
+  <text x="600" y="676" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#93C5FD">Dukaan Hisaab ERP — Inventory Architecture Preview</text>
+</svg>

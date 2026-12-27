@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <radialGradient id="g1" cx="76%" cy="32%" r="58%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.42"/>
+      <stop offset="48%" stop-color="#0EA5E9" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#050B1A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="22%" cy="82%" r="48%">
+      <stop offset="0%" stop-color="#1D4ED8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#050B1A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ribbon1" x1="480" y1="80" x2="1280" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.05"/>
+      <stop offset="45%" stop-color="#3B82F6" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="ribbon2" x1="600" y1="0" x2="1240" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.35"/>
+      <stop offset="55%" stop-color="#2563EB" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0B1733" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M56 0H0V56" stroke="#60A5FA" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="#050B1A"/>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+  <rect width="1280" height="720" fill="url(#g1)"/>
+  <rect width="1280" height="720" fill="url(#g2)"/>
+  <path d="M520 720C640 500 790 420 960 360C1110 308 1210 210 1280 90V270C1180 375 1070 438 920 495C780 548 690 620 620 720H520Z" fill="url(#ribbon1)"/>
+  <path d="M680 0C780 150 930 225 1090 280C1180 310 1240 350 1280 390V535C1195 455 1085 398 940 350C775 295 650 185 570 0H680Z" fill="url(#ribbon2)"/>
+  <g stroke="#60A5FA" stroke-opacity="0.22" stroke-width="1.2">
+    <path d="M740 560L980 420L1160 520L920 660Z"/>
+    <path d="M740 560V410L980 270V420"/>
+    <path d="M1160 520V370L980 270"/>
+    <path d="M920 660V510L740 410"/>
+    <path d="M920 510L1160 370"/>
+  </g>
+  <g fill="#60A5FA">
+    <circle cx="980" cy="270" r="4" fill-opacity="0.9"/>
+    <circle cx="740" cy="410" r="3.5" fill-opacity="0.65"/>
+    <circle cx="1160" cy="370" r="4" fill-opacity="0.8"/>
+    <circle cx="920" cy="510" r="3.5" fill-opacity="0.7"/>
+    <circle cx="980" cy="420" r="3" fill-opacity="0.5"/>
+  </g>
+  <path d="M0 640C280 580 560 660 880 590C1060 550 1190 500 1280 460V720H0V640Z" fill="#060D1F" fill-opacity="0.65"/>
+</svg>

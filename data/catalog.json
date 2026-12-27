@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-27T00:00:00Z",
+  "dukaanHisaab": {
+    "id": "dukaan-hisaab-erp",
+    "slug": "dukaan-hisaab-erp",
+    "name": "Dukaan Hisaab ERP",
+    "tagline": "Complete Windows ERP Software for GST & Non-GST Billing, Inventory, Barcode & Business Analytics.",
+    "platform": "Windows",
+    "category": "Windows Software",
+    "showcaseOnly": true,
+    "allowDownload": false,
+    "published": true,
+    "featured": true,
+    "demoVideoUrl": "",
+    "youtubeUrl": "",
+    "screenshots": [
+      {
+        "src": "assets/images/dukaan-hisaab-dashboard.svg",
+        "caption": "Executive ERP Dashboard — Interface Preview"
+      },
+      {
+        "src": "assets/images/dukaan-hisaab-billing.svg",
+        "caption": "Fast GST & Non-GST Billing Workflow — Showcase Visual"
+      },
+      {
+        "src": "assets/images/dukaan-hisaab-inventory.svg",
+        "caption": "Inventory & Stock Organization — Showcase Visual"
+      },
+      {
+        "src": "assets/images/dukaan-hisaab-reports.svg",
+        "caption": "Business Reports & Analytics — Showcase Visual"
+      }
+    ],
+    "notes": "Showcase-only product. Not available for direct download on this website. Use Contact for Purchase to request licensing and a guided demo."
+  },
+  "products": [],
+  "upcoming": []
+}

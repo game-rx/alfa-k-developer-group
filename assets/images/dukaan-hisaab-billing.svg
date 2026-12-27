@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <linearGradient id="studio" x1="0" y1="0" x2="1200" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFF"/>
+      <stop offset="100%" stop-color="#E2ECFB"/>
+    </linearGradient>
+    <filter id="cardSh" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#0B1733" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="720" rx="20" fill="url(#studio)"/>
+  <circle cx="1020" cy="140" r="190" fill="#2563EB" fill-opacity="0.09"/>
+  <circle cx="180" cy="590" r="170" fill="#0EA5E9" fill-opacity="0.09"/>
+  <!-- Invoice Sheet -->
+  <g filter="url(#cardSh)">
+    <rect x="110" y="90" width="600" height="540" rx="18" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <rect x="110" y="90" width="600" height="74" rx="18" fill="#0B1733"/>
+    <rect x="110" y="136" width="600" height="28" fill="#0B1733"/>
+    <text x="148" y="134" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">GST / Non-GST Billing Workspace</text>
+    <rect x="536" y="114" width="144" height="26" rx="13" fill="#2563EB"/>
+    <text x="608" y="131" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">FAST CHECKOUT</text>
+    <!-- Skeleton Invoice Lines -->
+    <text x="148" y="208" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#64748B">CUSTOMER DETAILS</text>
+    <rect x="148" y="220" width="240" height="14" rx="7" fill="#E2E8F0"/>
+    <rect x="148" y="244" width="168" height="10" rx="5" fill="#F1F5F9"/>
+    <rect x="466" y="218" width="206" height="44" rx="10" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="569" y="245" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#1D4ED8">Tax Split: CGST / SGST / IGST</text>
+    <!-- Table Header -->
+    <rect x="148" y="294" width="524" height="36" rx="8" fill="#F1F5F9"/>
+    <text x="166" y="317" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#334155">ITEM / BARCODE</text>
+    <text x="412" y="317" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#334155">QTY</text>
+    <text x="492" y="317" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#334155">TAX</text>
+    <text x="606" y="317" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#334155">AMOUNT</text>
+    <!-- Rows -->
+    <g>
+      <rect x="166" y="352" width="180" height="12" rx="6" fill="#CBD5E1"/>
+      <rect x="408" y="352" width="44" height="12" rx="6" fill="#DBEAFE"/>
+      <rect x="488" y="352" width="54" height="12" rx="6" fill="#E2E8F0"/>
+      <rect x="596" y="352" width="60" height="12" rx="6" fill="#93C5FD"/>
+      <line x1="148" y1="382" x2="672" y2="382" stroke="#E2E8F0"/>
+
+      <rect x="166" y="402" width="150" height="12" rx="6" fill="#CBD5E1"/>
+      <rect x="408" y="402" width="44" height="12" rx="6" fill="#DBEAFE"/>
+      <rect x="488" y="402" width="54" height="12" rx="6" fill="#E2E8F0"/>
+      <rect x="596" y="402" width="60" height="12" rx="6" fill="#93C5FD"/>
+      <line x1="148" y1="432" x2="672" y2="432" stroke="#E2E8F0"/>
+
+      <rect x="166" y="452" width="198" height="12" rx="6" fill="#CBD5E1"/>
+      <rect x="408" y="452" width="44" height="12" rx="6" fill="#DBEAFE"/>
+      <rect x="488" y="452" width="54" height="12" rx="6" fill="#E2E8F0"/>
+      <rect x="596" y="452" width="60" height="12" rx="6" fill="#93C5FD"/>
+      <line x1="148" y1="482" x2="672" y2="482" stroke="#E2E8F0"/>
+    </g>
+    <!-- Footer Summary -->
+    <rect x="148" y="514" width="240" height="72" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="172" y="542" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#0B1733">Switch Mode Anytime</text>
+    <text x="172" y="564" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#64748B">Thermal &amp; A4 Invoice Layouts</text>
+    <rect x="424" y="514" width="248" height="72" rx="12" fill="#2563EB"/>
+    <text x="448" y="544" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#DBEAFE">Instant Total Calculation</text>
+    <rect x="448" y="556" width="144" height="14" rx="7" fill="#FFFFFF" fill-opacity="0.88"/>
+  </g>
+  <!-- Floating Barcode Card -->
+  <g filter="url(#cardSh)">
+    <rect x="752" y="176" width="340" height="214" rx="18" fill="#0B1733"/>
+    <text x="784" y="216" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Barcode Scanning</text>
+    <text x="784" y="238" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#93C5FD">Generate, print &amp; scan product labels</text>
+    <rect x="784" y="262" width="276" height="92" rx="12" fill="#FFFFFF"/>
+    <g fill="#0B1733">
+      <rect x="814" y="280" width="6" height="56"/>
+      <rect x="826" y="280" width="3" height="56"/>
+      <rect x="836" y="280" width="9" height="56"/>
+      <rect x="852" y="280" width="4" height="56"/>
+      <rect x="864" y="280" width="6" height="56"/>
+      <rect x="878" y="280" width="10" height="56"/>
+      <rect x="896" y="280" width="3" height="56"/>
+      <rect x="906" y="280" width="6" height="56"/>
+      <rect x="920" y="280" width="4" height="56"/>
+      <rect x="932" y="280" width="9" height="56"/>
+      <rect x="948" y="280" width="3" height="56"/>
+      <rect x="958" y="280" width="8" height="56"/>
+      <rect x="974" y="280" width="4" height="56"/>
+      <rect x="986" y="280" width="10" height="56"/>
+      <rect x="1004" y="280" width="4" height="56"/>
+      <rect x="1016" y="280" width="8" height="56"/>
+    </g>
+    <line x1="794" y1="308" x2="1050" y2="308" stroke="#2563EB" stroke-width="3"/>
+  </g>
+  <!-- Mode Pill Card -->
+  <g filter="url(#cardSh)">
+    <rect x="752" y="424" width="340" height="162" rx="18" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="784" y="464" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#0B1733">Billing Modes Included</text>
+    <rect x="784" y="486" width="132" height="36" rx="10" fill="#2563EB"/>
+    <text x="850" y="509" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">GST Invoice</text>
+    <rect x="928" y="486" width="132" height="36" rx="10" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="994" y="509" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#1D4ED8">Non-GST Bill</text>
+    <text x="784" y="556" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" fill="#64748B">Showcase visual — illustrative interface preview</text>
+  </g>
+</svg>

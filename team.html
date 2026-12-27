@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Login — Alfa K Developer Group</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="section section-dark" style="min-height:calc(100vh - 76px);padding-top:calc(var(--nav-h) + 56px);display:flex;align-items:center;">
+      <div class="container contact-grid" style="align-items:center;">
+        <div>
+          <div class="eyebrow eyebrow-dark">Alfa K Team Workspace</div>
+          <h1 style="font-size:clamp(2.2rem,4.2vw,3.3rem);color:#fff;">Team Login Portal</h1>
+          <p class="text-muted-dark" style="font-size:1.06rem;margin-bottom:28px;">
+            Secure workspace for authorized Alfa K Developer Group team members to publish apps &amp; games,
+            manage upcoming projects, update showcase media, and review customer inquiries.
+          </p>
+          <div style="display:grid;gap:14px;">
+            <div class="card-dark" style="padding:18px 20px;display:flex;gap:14px;align-items:flex-start;">
+              <div class="icon-box icon-box-dark" style="margin:0;width:42px;height:42px;" data-icon="shield" data-size="20"></div>
+              <div>
+                <h3 style="color:#fff;font-size:1rem;margin-bottom:3px;">Owner Access</h3>
+                <p style="color:var(--slate-300);font-size:0.86rem;margin:0;">Full control: catalog, showcase media, upcoming projects, team accounts, roles, and catalog export.</p>
+              </div>
+            </div>
+            <div class="card-dark" style="padding:18px 20px;display:flex;gap:14px;align-items:flex-start;">
+              <div class="icon-box icon-box-dark" style="margin:0;width:42px;height:42px;" data-icon="edit" data-size="20"></div>
+              <div>
+                <h3 style="color:#fff;font-size:1rem;margin-bottom:3px;">Editor Access</h3>
+                <p style="color:var(--slate-300);font-size:0.86rem;margin:0;">Add &amp; update Apps, Games, screenshots, videos, release notes, and Upcoming Projects.</p>
+              </div>
+            </div>
+            <div class="card-dark" style="padding:18px 20px;display:flex;gap:14px;align-items:flex-start;">
+              <div class="icon-box icon-box-dark" style="margin:0;width:42px;height:42px;" data-icon="inbox" data-size="20"></div>
+              <div>
+                <h3 style="color:#fff;font-size:1rem;margin-bottom:3px;">Support Access</h3>
+                <p style="color:var(--slate-300);font-size:0.86rem;margin:0;">Review &amp; manage customer messages and Dukaan Hisaab ERP purchase inquiries.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-auth-card" style="margin:0 auto;max-width:480px;">
+          <div id="teamAuthMount"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    (function () {
+      var I = window.AlfaKIcons;
+      var U = window.AlfaKUtils;
+      var Auth = window.AlfaKAuth;
+      var UI = window.AlfaKUI;
+
+      UI.init("team");
+      Array.prototype.forEach.call(document.querySelectorAll("[data-icon]"), function (el) {
+        el.innerHTML = I.icon(el.getAttribute("data-icon"), Number(el.getAttribute("data-size")) || 20);
+      });
+
+      var mount = document.getElementById("teamAuthMount");
+
+      if (Auth.isAuthenticated()) {
+        var s = Auth.getSession();
+        mount.innerHTML =
+          '<div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">' +
+          I.akLogo(42) +
+          '<div><h2 style="font-size:1.3rem;margin:0;color:var(--navy-850);">Already Signed In</h2>' +
+          '<div style="font-size:0.85rem;color:var(--slate-500);">' + U.escapeHtml(s.name || s.email) + ' · ' + U.escapeHtml(Auth.roleLabel(s.role)) + '</div></div>' +
+          '</div>' +
+          '<div class="alert alert-success">Active session verified for <strong>' + U.escapeHtml(s.email) + '</strong>.</div>' +
+          '<div style="display:flex;flex-direction:column;gap:10px;margin-top:14px;">' +
+          '<a href="admin.html" class="btn btn-primary btn-lg" style="width:100%;">Open Team Workspace ' + I.icon("arrowRight", 17) + '</a>' +
+          '<button type="button" class="btn btn-outline-light" id="teamSignOutBtn" style="width:100%;">' + I.icon("logout", 16) + ' Sign Out</button>' +
+          '</div>';
+        document.getElementById("teamSignOutBtn").addEventListener("click", function () {
+          Auth.logout();
+          UI.toast("Signed out.");
+          window.location.reload();
+        });
+        return;
+      }
+
+      var configured = Auth.isConfigured();
+      mount.innerHTML =
+        '<div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">' +
+        I.akLogo(42) +
+        '<div><div style="font-family:var(--font-display);font-weight:700;font-size:1.15rem;color:var(--navy-850);">' +
+        (configured ? "Team Member Sign In" : "Create Founding Owner") +
+        '</div><div style="font-size:0.78rem;color:var(--slate-500);text-transform:uppercase;letter-spacing:0.08em;">Alfa K Developer Group</div></div>' +
+        '</div>' +
+        '<p class="text-muted-light" style="font-size:0.9rem;margin-bottom:18px;">' +
+        (configured
+          ? "Sign in with your assigned team email and password to open the workspace."
+          : "First time here? Create the founding Owner account to unlock Team Login and invite team members.") +
+        '</p>' +
+        '<div id="teamLoginStatus"></div>' +
+        '<form id="teamLoginForm" novalidate>' +
+        (configured
+          ? ""
+          : '<div class="field"><label for="tl-name">Full Name</label><input class="input" id="tl-name" name="name" type="text" placeholder="Your full name" required /></div>') +
+        '<div class="field"><label for="tl-email">Team Email</label><input class="input" id="tl-email" name="email" type="email" autocomplete="username" placeholder="name@company.com" required /></div>' +
+        '<div class="field"><label for="tl-pass">Password</label><input class="input" id="tl-pass" name="password" type="password" autocomplete="' + (configured ? "current-password" : "new-password") + '" placeholder="' + (configured ? "Enter password" : "Minimum 8 characters") + '" required /></div>' +
+        (configured
+          ? ""
+          : '<div class="field"><label for="tl-confirm">Confirm Password</label><input class="input" id="tl-confirm" name="confirm" type="password" autocomplete="new-password" placeholder="Re-enter password" required /></div>') +
+        '<button type="submit" class="btn btn-primary btn-lg" style="width:100%;margin-top:6px;">' +
+        I.icon("lock", 17) + " " + (configured ? "Sign In to Workspace" : "Create Owner Account") +
+        '</button>' +
+        '</form>' +
+        '<p class="field-hint" style="margin:16px 0 0;text-align:center;">Passwords are salted and hashed with PBKDF2-SHA256. No default password is shipped.</p>';
+
+      var form = document.getElementById("teamLoginForm");
+      var status = document.getElementById("teamLoginStatus");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var email = form.elements.email.value.trim();
+        var pass = form.elements.password.value;
+        if (!configured) {
+          var name = form.elements.name.value.trim() || "Website Owner";
+          var confirm = form.elements.confirm.value;
+          if (pass !== confirm) {
+            status.innerHTML = '<div class="alert alert-error">Passwords do not match.</div>';
+            return;
+          }
+          Auth.setupOwner(name, email, pass)
+            .then(function () {
+              UI.toast("Owner account created! Opening workspace...");
+              window.location.href = "admin.html";
+            })
+            .catch(function (err) {
+              status.innerHTML = '<div class="alert alert-error">' + U.escapeHtml(err.message) + "</div>";
+            });
+        } else {
+          Auth.login(email, pass)
+            .then(function () {
+              UI.toast("Welcome back! Opening workspace...");
+              window.location.href = "admin.html";
+            })
+            .catch(function (err) {
+              status.innerHTML = '<div class="alert alert-error">' + U.escapeHtml(err.message) + "</div>";
+            });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

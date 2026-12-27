@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apps &amp; Games — Alfa K Developer Group</title>
+  <meta name="description" content="Browse Android Apps, Mobile Games, PC Games, and Windows Software published by Alfa K Developer Group." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow eyebrow-dark">Official Catalog</div>
+        <h1>Apps, Games &amp; Software</h1>
+        <p>Explore every published release from Alfa K Developer Group. Every product opens a dedicated detail page with features, screenshots, videos, release notes, and verified download availability.</p>
+      </div>
+    </section>
+
+    <section class="section section-tinted">
+      <div class="container">
+        <div class="filter-bar">
+          <div class="filter-pills" id="categoryFilterMount" role="group" aria-label="Filter by category"></div>
+          <div class="search-wrap">
+            <span data-icon="search" data-size="17"></span>
+            <input type="search" id="productSearchInput" class="search-input" placeholder="Search apps, games, or platform..." aria-label="Search products" />
+          </div>
+        </div>
+
+        <div id="productsGridMount"></div>
+
+        <!-- Always visible showcase banner for Dukaan Hisaab ERP (No download!) -->
+        <div class="card-dark" style="margin-top:44px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;" data-reveal>
+          <div style="max-width:660px;">
+            <span class="badge badge-blue-dark" style="margin-bottom:10px;">Windows ERP Showcase · Not Downloadable</span>
+            <h2 style="color:#fff;font-size:1.65rem;margin-bottom:8px;">Looking for Dukaan Hisaab ERP?</h2>
+            <p style="color:var(--slate-300);margin:0;">
+              Dukaan Hisaab ERP is featured as a dedicated showcase-only Windows business solution (GST &amp; Non-GST Billing, Inventory, Barcode &amp; Analytics). Contact our team for purchasing and a live demo.
+            </p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="dukaan-hisaab.html" class="btn btn-primary">View ERP Showcase</a>
+            <a href="dukaan-hisaab.html#purchase" class="btn btn-white">Contact for Purchase</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

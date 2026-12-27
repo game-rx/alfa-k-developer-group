@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — Alfa K Developer Group</title>
+  <meta name="description" content="Learn about Alfa K Developer Group — a software and game development group focused on creating useful digital products, apps, games, and business software." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow eyebrow-dark">About Us</div>
+        <h1>Alfa K Developer Group</h1>
+        <p>A software and game development group focused on creating useful digital products, applications, games, and dependable business software.</p>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container split-feature">
+        <div data-reveal>
+          <div class="eyebrow eyebrow-light">Who We Are</div>
+          <h2 style="font-size:clamp(1.9rem,3.4vw,2.6rem);">Engineering Practical &amp; Memorable Software</h2>
+          <p class="text-muted-light" style="font-size:1.05rem;">
+            Alfa K Developer Group brings together product design, mobile engineering, game development, and desktop business systems
+            under one unified publishing hub.
+          </p>
+          <p class="text-muted-light">
+            Whether we are building an Android utility that simplifies an everyday task, crafting an engaging mobile or PC game,
+            or showcasing Windows business software like Dukaan Hisaab ERP, our focus stays the same: clean design, dependable performance,
+            and transparent communication with our users.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;">
+            <a href="products.html" class="btn btn-primary">Explore Apps &amp; Games</a>
+            <a href="dukaan-hisaab.html" class="btn btn-outline-light">Dukaan Hisaab ERP Showcase</a>
+          </div>
+        </div>
+        <div class="showcase-frame" data-reveal>
+          <img src="assets/images/hero-abstract.svg" alt="Alfa K Developer Group geometric visual" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted">
+      <div class="container">
+        <div class="section-head centered" data-reveal>
+          <div class="eyebrow eyebrow-light">What We Build</div>
+          <h2>Our Four Core Pillars</h2>
+        </div>
+        <div class="grid-4">
+          <div class="card-light" data-reveal>
+            <div class="icon-box icon-box-blue" data-icon="smartphone" data-size="24"></div>
+            <h3 style="font-size:1.1rem;">Android Apps</h3>
+            <p class="text-muted-light" style="font-size:0.92rem;margin:0;">Intuitive, fast, and useful applications tailored for modern Android devices.</p>
+          </div>
+          <div class="card-light" data-reveal>
+            <div class="icon-box icon-box-blue" data-icon="gamepad" data-size="24"></div>
+            <h3 style="font-size:1.1rem;">Mobile Games</h3>
+            <p class="text-muted-light" style="font-size:0.92rem;margin:0;">Responsive and engaging mobile game experiences built for players everywhere.</p>
+          </div>
+          <div class="card-light" data-reveal>
+            <div class="icon-box icon-box-blue" data-icon="cpu" data-size="24"></div>
+            <h3 style="font-size:1.1rem;">PC Games</h3>
+            <p class="text-muted-light" style="font-size:0.92rem;margin:0;">Desktop gaming titles engineered for crisp controls and smooth frame pacing.</p>
+          </div>
+          <div class="card-light" data-reveal>
+            <div class="icon-box icon-box-blue" data-icon="monitor" data-size="24"></div>
+            <h3 style="font-size:1.1rem;">Windows Software</h3>
+            <p class="text-muted-light" style="font-size:0.92rem;margin:0;">Structured desktop software tools for business operations and productivity.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-navy">
+      <div class="container" style="text-align:center;max-width:740px;" data-reveal>
+        <div class="eyebrow eyebrow-dark">Work With Us</div>
+        <h2 style="font-size:clamp(1.9rem,3.5vw,2.6rem);">Have a Question or Business Inquiry?</h2>
+        <p class="text-muted-dark" style="margin-bottom:28px;">
+          Contact our team for product feedback, Dukaan Hisaab ERP licensing and demos, or publishing inquiries.
+        </p>
+        <a href="contact.html" class="btn btn-primary btn-lg">Contact Alfa K Developer Group</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    window.AlfaKUI.init("about");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-icon]"), function (el) {
+      el.innerHTML = window.AlfaKIcons.icon(el.getAttribute("data-icon"), Number(el.getAttribute("data-size")) || 20);
+    });
+  </script>
+</body>
+</html>

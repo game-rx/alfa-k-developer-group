@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /team.html
+
+Sitemap: https://game-rx.github.io/alfa-k-developer-group/sitemap.xml

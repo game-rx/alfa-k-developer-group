@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alfa K Developer Group — Innovating Digital Experiences</title>
+  <meta name="description" content="Official publishing website of Alfa K Developer Group. Discover our Android Apps, Mobile Games, PC Games, Windows Software, upcoming projects, and Dukaan Hisaab ERP showcase." />
+  <meta property="og:title" content="Alfa K Developer Group — Innovating Digital Experiences" />
+  <meta property="og:description" content="Explore Android Apps, Mobile Games, PC Games, Windows Software, and Dukaan Hisaab ERP by Alfa K Developer Group." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow eyebrow-dark">Alfa K Developer Group</div>
+          <h1 class="hero-title">Innovating Digital Experiences.</h1>
+          <p class="hero-subtitle">
+            Official publishing hub for our Android Apps, Mobile Games, PC Games, and Windows Software —
+            engineered for reliability, modern usability, and real-world impact.
+          </p>
+          <div class="hero-actions">
+            <a href="products.html?category=Android+Apps" class="btn btn-primary btn-lg">
+              Explore Our Apps
+              <span data-icon="arrowRight" data-size="18"></span>
+            </a>
+            <a href="products.html?category=Mobile+Games" class="btn btn-outline-dark btn-lg">
+              Discover Our Games
+              <span data-icon="gamepad" data-size="18"></span>
+            </a>
+          </div>
+          <div class="hero-highlights">
+            <div>
+              <div class="hero-stat-label">Mobile &amp; Desktop</div>
+              <div class="hero-stat-value">Android Apps &amp; Games</div>
+            </div>
+            <div>
+              <div class="hero-stat-label">Interactive Media</div>
+              <div class="hero-stat-value">PC &amp; Mobile Titles</div>
+            </div>
+            <div>
+              <div class="hero-stat-label">Business ERP</div>
+              <div class="hero-stat-value">Dukaan Hisaab Showcase</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-panel">
+            <div class="hero-brand-card">
+              <div id="heroLogoMount"></div>
+              <div>
+                <h2>Alfa K Developer Group</h2>
+                <p>Software &amp; Game Publishing Studio</p>
+              </div>
+            </div>
+            <div class="hero-platform-list">
+              <a href="products.html?category=Android+Apps" class="hero-platform-tile">
+                <span data-icon="smartphone" data-size="20"></span>
+                <span>Android Apps</span>
+              </a>
+              <a href="products.html?category=Mobile+Games" class="hero-platform-tile">
+                <span data-icon="gamepad" data-size="20"></span>
+                <span>Mobile Games</span>
+              </a>
+              <a href="products.html?category=PC+Games" class="hero-platform-tile">
+                <span data-icon="cpu" data-size="20"></span>
+                <span>PC Games</span>
+              </a>
+              <a href="products.html?category=Windows+Software" class="hero-platform-tile">
+                <span data-icon="monitor" data-size="20"></span>
+                <span>Windows Software</span>
+              </a>
+            </div>
+          </div>
+          <a href="dukaan-hisaab.html" class="hero-panel" style="padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;">
+            <div>
+              <span class="badge badge-blue-dark" style="margin-bottom:6px;">Flagship Showcase</span>
+              <div style="font-family:var(--font-display);font-weight:700;font-size:1.05rem;color:#fff;">Dukaan Hisaab ERP</div>
+              <div style="font-size:0.84rem;color:var(--slate-300);">GST &amp; Non-GST Windows ERP · Contact for Purchase</div>
+            </div>
+            <span data-icon="arrowRight" data-size="20" style="color:var(--blue-400);"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products (Dynamic) -->
+    <section class="section section-light" id="featured">
+      <div class="container">
+        <div class="section-head-row" data-reveal>
+          <div class="section-head">
+            <div class="eyebrow eyebrow-light">Published Portfolio</div>
+            <h2>Featured Products</h2>
+            <p class="text-muted-light">Explore verified applications, games, and software published by Alfa K Developer Group.</p>
+          </div>
+          <a href="products.html" class="btn btn-outline-light">
+            View Full Catalog
+            <span data-icon="arrowRight" data-size="16"></span>
+          </a>
+        </div>
+        <div id="featuredProductsMount"></div>
+      </div>
+    </section>
+
+    <!-- Dukaan Hisaab ERP Showcase (Strictly No Download) -->
+    <section class="section section-navy" id="dukaan-hisaab">
+      <div class="container split-feature">
+        <div data-reveal>
+          <div class="eyebrow eyebrow-dark">Flagship Windows Software Showcase</div>
+          <h2 style="font-size:clamp(2.1rem,3.8vw,3rem);margin-bottom:16px;">Dukaan Hisaab ERP</h2>
+          <p class="text-muted-dark" style="font-size:1.06rem;">
+            A purpose-built Windows ERP solution designed for retail shops, wholesalers, and growing businesses
+            to unify billing, stock management, barcode workflows, party ledgers, and business analytics in one clear workspace.
+          </p>
+          <div class="feature-chips">
+            <span class="feature-chip">GST Billing</span>
+            <span class="feature-chip">Non-GST Billing</span>
+            <span class="feature-chip">Inventory Management</span>
+            <span class="feature-chip">Barcode Management</span>
+            <span class="feature-chip">Sales &amp; Purchase</span>
+            <span class="feature-chip">Customers &amp; Suppliers</span>
+            <span class="feature-chip">Reports &amp; Analytics</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="dukaan-hisaab.html" class="btn btn-primary btn-lg">
+              Explore ERP Showcase
+              <span data-icon="arrowRight" data-size="18"></span>
+            </a>
+            <a href="dukaan-hisaab.html#purchase" class="btn btn-white btn-lg">
+              Contact for Purchase
+            </a>
+          </div>
+          <div class="showcase-notice">
+            <span data-icon="info" data-size="20" style="color:var(--blue-400);flex-shrink:0;margin-top:2px;"></span>
+            <span>
+              <strong>Showcase Only:</strong> Dukaan Hisaab ERP is not available for public download on this website.
+              Please contact our team for licensing, pricing, and a guided demonstration.
+            </span>
+          </div>
+        </div>
+
+        <div data-reveal>
+          <a href="dukaan-hisaab.html" class="showcase-frame" style="display:block;" aria-label="View Dukaan Hisaab ERP showcase page">
+            <img src="assets/images/dukaan-hisaab-dashboard.svg" alt="Dukaan Hisaab ERP dashboard interface preview" loading="lazy" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest Releases (Dynamic) -->
+    <section class="section section-tinted" id="latest">
+      <div class="container">
+        <div class="section-head-row" data-reveal>
+          <div class="section-head">
+            <div class="eyebrow eyebrow-light">Recently Updated</div>
+            <h2>Latest Releases</h2>
+            <p class="text-muted-light">New builds and version updates as they are published through our official catalog.</p>
+          </div>
+          <a href="products.html" class="btn btn-outline-light">
+            Browse All Releases
+            <span data-icon="arrowRight" data-size="16"></span>
+          </a>
+        </div>
+        <div id="latestReleasesMount"></div>
+      </div>
+    </section>
+
+    <!-- Upcoming Projects (Dynamic) -->
+    <section class="section section-dark" id="upcoming">
+      <div class="container">
+        <div class="section-head-row" data-reveal>
+          <div class="section-head">
+            <div class="eyebrow eyebrow-dark">In The Pipeline</div>
+            <h2>Upcoming Projects</h2>
+            <p class="text-muted-dark">Preview upcoming apps, games, and software initiatives currently being developed by our team.</p>
+          </div>
+          <a href="upcoming.html" class="btn btn-outline-dark">
+            View Upcoming Hub
+            <span data-icon="arrowRight" data-size="16"></span>
+          </a>
+        </div>
+        <div id="upcomingHomeMount"></div>
+      </div>
+    </section>
+
+    <!-- Company Introduction -->
+    <section class="section section-light" id="about-intro">
+      <div class="container split-feature">
+        <div data-reveal>
+          <div class="eyebrow eyebrow-light">About Our Group</div>
+          <h2 style="font-size:clamp(2rem,3.6vw,2.75rem);">Built by Alfa K Developer Group</h2>
+          <p class="text-muted-light" style="font-size:1.05rem;">
+            Alfa K Developer Group is a software and game development group focused on creating useful digital products,
+            mobile and desktop applications, engaging games, and practical business software.
+          </p>
+          <p class="text-muted-light">
+            Every product published on this site is managed directly from our official catalog with transparent platform details,
+            real version history, and clear availability status — never misleading placeholders or broken links.
+          </p>
+          <a href="about.html" class="btn btn-navy" style="margin-top:8px;">
+            More About Us
+            <span data-icon="arrowRight" data-size="16"></span>
+          </a>
+        </div>
+
+        <div class="grid-2" data-reveal>
+          <div class="card-light">
+            <div class="icon-box icon-box-blue" data-icon="layers" data-size="24"></div>
+            <h3 style="font-size:1.1rem;">Apps &amp; Utilities</h3>
+            <p class="text-muted-light" style="font-size:0.92rem;margin:0;">Clean Android applications designed around speed, clarity, and daily utility.</p>
+          </div>
+          <div class="card-light">
+            <div class="icon-box icon-box-blue" data-icon="gamepad" data-size="24"></div>
+            <h3 style="font-size:1.1rem;">Mobile &amp; PC Games</h3>
+            <p class="text-muted-light" style="font-size:0.92rem;margin:0;">Interactive game experiences crafted for smooth play across phones and desktops.</p>
+          </div>
+          <div class="card-light">
+            <div class="icon-box icon-box-blue" data-icon="monitor" data-size="24"></div>
+            <h3 style="font-size:1.1rem;">Business Software</h3>
+            <p class="text-muted-light" style="font-size:0.92rem;margin:0;">Dependable Windows desktop tools including our flagship Dukaan Hisaab ERP showcase.</p>
+          </div>
+          <div class="card-light">
+            <div class="icon-box icon-box-blue" data-icon="shield" data-size="24"></div>
+            <h3 style="font-size:1.1rem;">Honest Publishing</h3>
+            <p class="text-muted-light" style="font-size:0.92rem;margin:0;">Verified download links only — unavailable releases clearly display Coming Soon.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section-tinted" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info-card" data-reveal>
+          <div class="eyebrow eyebrow-dark">Get In Touch</div>
+          <h2 style="font-size:2rem;color:#fff;">Let's Talk About Our Products</h2>
+          <p style="color:var(--slate-300);margin-bottom:24px;">
+            Reach out for product inquiries, Dukaan Hisaab ERP purchasing and demos, technical support, or collaboration opportunities.
+          </p>
+          <div class="contact-row">
+            <span data-icon="mail" data-size="22" style="color:var(--blue-400);flex-shrink:0;"></span>
+            <div>
+              <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--blue-400);font-weight:700;">Official Email</div>
+              <div id="homeContactEmail" class="mono" style="margin-top:4px;word-break:break-word;"></div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <span data-icon="monitor" data-size="22" style="color:var(--blue-400);flex-shrink:0;"></span>
+            <div>
+              <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--blue-400);font-weight:700;">Dukaan Hisaab ERP</div>
+              <div style="font-size:0.92rem;color:var(--slate-200);margin-top:4px;">Licensing &amp; demo inquiries via this form or our dedicated ERP page.</div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <span data-icon="globe" data-size="22" style="color:var(--blue-400);flex-shrink:0;"></span>
+            <div>
+              <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--blue-400);font-weight:700;">Official Publishing</div>
+              <div style="font-size:0.92rem;color:var(--slate-200);margin-top:4px;">Alfa K Developer Group — Apps, Games &amp; Windows Software.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-light" style="padding:36px;" data-reveal>
+          <h3 style="font-size:1.45rem;margin-bottom:6px;">Send Us a Message</h3>
+          <p class="text-muted-light" style="font-size:0.94rem;margin-bottom:22px;">We will prepare your message and save a copy in the Owner Admin Inbox.</p>
+          <div id="homeContactStatus"></div>
+          <form id="homeContactForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="hc-name">Full Name</label>
+                <input class="input" id="hc-name" name="name" type="text" placeholder="Your full name" required />
+              </div>
+              <div class="field">
+                <label for="hc-email">Email Address</label>
+                <input class="input" id="hc-email" name="email" type="email" placeholder="you@example.com" required />
+              </div>
+              <div class="field full">
+                <label for="hc-subject">Subject</label>
+                <input class="input" id="hc-subject" name="subject" type="text" placeholder="e.g. Dukaan Hisaab ERP Purchase Inquiry" required />
+              </div>
+              <div class="field full">
+                <label for="hc-message">Message</label>
+                <textarea class="textarea" id="hc-message" name="message" placeholder="Tell us how we can help..." required></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">
+              Send Message
+              <span data-icon="arrowRight" data-size="18"></span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

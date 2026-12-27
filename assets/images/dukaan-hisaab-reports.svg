@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <linearGradient id="repBg" x1="0" y1="0" x2="1200" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050C1D"/>
+      <stop offset="100%" stop-color="#0E2044"/>
+    </linearGradient>
+    <linearGradient id="repArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" rx="20" fill="url(#repBg)"/>
+  <circle cx="960" cy="180" r="240" fill="#2563EB" fill-opacity="0.22"/>
+  <g font-family="Segoe UI, Inter, Arial, sans-serif">
+    <!-- Left Donut Card -->
+    <rect x="88" y="108" width="380" height="504" rx="20" fill="#FFFFFF"/>
+    <text x="124" y="158" font-size="18" font-weight="700" fill="#0B1733">Reports &amp; Insights</text>
+    <text x="124" y="182" font-size="12" fill="#64748B">Clear visibility into daily business flow</text>
+    <circle cx="278" cy="318" r="88" stroke="#E2E8F0" stroke-width="26"/>
+    <circle cx="278" cy="318" r="88" stroke="#2563EB" stroke-width="26" stroke-dasharray="320 554" stroke-linecap="round" transform="rotate(-90 278 318)"/>
+    <circle cx="278" cy="318" r="88" stroke="#38BDF8" stroke-width="26" stroke-dasharray="120 554" stroke-dashoffset="-335" stroke-linecap="round" transform="rotate(-90 278 318)"/>
+    <text x="278" y="314" text-anchor="middle" font-size="14" font-weight="700" fill="#0B1733">Analytics</text>
+    <text x="278" y="334" text-anchor="middle" font-size="11" fill="#64748B">Summary View</text>
+    <rect x="124" y="454" width="308" height="36" rx="10" fill="#F1F5F9"/>
+    <circle cx="148" cy="472" r="6" fill="#2563EB"/>
+    <text x="166" y="477" font-size="12" font-weight="600" fill="#0B1733">Sales &amp; Tax Register</text>
+    <rect x="124" y="502" width="308" height="36" rx="10" fill="#F1F5F9"/>
+    <circle cx="148" cy="520" r="6" fill="#38BDF8"/>
+    <text x="166" y="525" font-size="12" font-weight="600" fill="#0B1733">Profit &amp; Margin Summary</text>
+    <rect x="124" y="550" width="308" height="36" rx="10" fill="#F1F5F9"/>
+    <circle cx="148" cy="568" r="6" fill="#0B1733"/>
+    <text x="166" y="573" font-size="12" font-weight="600" fill="#0B1733">Party Dues &amp; Ledgers</text>
+
+    <!-- Right Analytics Card -->
+    <rect x="498" y="108" width="614" height="504" rx="20" fill="#0F2248" stroke="#60A5FA" stroke-opacity="0.35"/>
+    <text x="538" y="158" font-size="18" font-weight="700" fill="#FFFFFF">Financial Trend Overview</text>
+    <text x="538" y="182" font-size="12" fill="#93C5FD">Illustrative chart module — Dukaan Hisaab ERP</text>
+    <g stroke="#60A5FA" stroke-opacity="0.14">
+      <line x1="538" y1="244" x2="1072" y2="244"/>
+      <line x1="538" y1="316" x2="1072" y2="316"/>
+      <line x1="538" y1="388" x2="1072" y2="388"/>
+      <line x1="538" y1="460" x2="1072" y2="460"/>
+    </g>
+    <path d="M538 430C618 398 666 348 742 364C816 378 866 286 938 302C1004 316 1034 252 1072 238V490H538V430Z" fill="url(#repArea)"/>
+    <path d="M538 430C618 398 666 348 742 364C816 378 866 286 938 302C1004 316 1034 252 1072 238" stroke="#38BDF8" stroke-width="3.5" fill="none"/>
+    <g fill="#60A5FA">
+      <circle cx="538" cy="430" r="5"/>
+      <circle cx="742" cy="364" r="5"/>
+      <circle cx="938" cy="302" r="5"/>
+      <circle cx="1072" cy="238" r="5"/>
+    </g>
+    <!-- Bottom Pills -->
+    <rect x="538" y="520" width="166" height="58" rx="12" fill="#173267"/>
+    <text x="558" y="546" font-size="11" fill="#93C5FD">EXPORT READY</text>
+    <text x="558" y="566" font-size="13" font-weight="700" fill="#FFFFFF">Print &amp; PDF</text>
+
+    <rect x="722" y="520" width="166" height="58" rx="12" fill="#173267"/>
+    <text x="742" y="546" font-size="11" fill="#93C5FD">TAX FILING</text>
+    <text x="742" y="566" font-size="13" font-weight="700" fill="#FFFFFF">GST Summaries</text>
+
+    <rect x="906" y="520" width="166" height="58" rx="12" fill="#2563EB"/>
+    <text x="926" y="546" font-size="11" fill="#DBEAFE">INVENTORY</text>
+    <text x="926" y="566" font-size="13" font-weight="700" fill="#FFFFFF">Stock Valuation</text>
+  </g>
+</svg>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Alfa K Developer Group</title>
+  <meta name="description" content="Contact Alfa K Developer Group for app and game support, Dukaan Hisaab ERP purchase inquiries, partnerships, and general questions." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow eyebrow-dark">Contact</div>
+        <h1>Get in Touch</h1>
+        <p>Questions about our apps, games, upcoming projects, or purchasing Dukaan Hisaab ERP? Send us a message anytime.</p>
+      </div>
+    </section>
+
+    <section class="section section-tinted">
+      <div class="container contact-grid">
+        <div class="contact-info-card" data-reveal>
+          <h2 style="font-size:1.75rem;color:#fff;">Contact Information</h2>
+          <p style="color:var(--slate-300);margin-bottom:20px;">Direct official contact channel for Alfa K Developer Group.</p>
+
+          <div class="contact-row">
+            <span data-icon="mail" data-size="22" style="color:var(--blue-400);flex-shrink:0;"></span>
+            <div>
+              <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--blue-400);font-weight:700;">Official Email</div>
+              <div id="contactPageEmail" class="mono" style="margin-top:4px;word-break:break-word;"></div>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <span data-icon="receipt" data-size="22" style="color:var(--blue-400);flex-shrink:0;"></span>
+            <div>
+              <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--blue-400);font-weight:700;">Dukaan Hisaab ERP Sales</div>
+              <div style="font-size:0.92rem;color:var(--slate-200);margin-top:4px;">Select or enter <em>Dukaan Hisaab ERP Purchase Inquiry</em> in the subject field to request licensing and a live demo.</div>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <span data-icon="shield" data-size="22" style="color:var(--blue-400);flex-shrink:0;"></span>
+            <div>
+              <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--blue-400);font-weight:700;">Support &amp; Feedback</div>
+              <div style="font-size:0.92rem;color:var(--slate-200);margin-top:4px;">Include the product name, platform, and version when reporting technical issues.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-light" style="padding:36px;" data-reveal>
+          <h2 style="font-size:1.5rem;margin-bottom:6px;">Contact Form</h2>
+          <p class="text-muted-light" style="font-size:0.94rem;margin-bottom:22px;">All fields are required so we can respond accurately.</p>
+          <div id="contactFormStatus"></div>
+          <form id="contactPageForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="cp-name">Name</label>
+                <input class="input" id="cp-name" name="name" type="text" placeholder="Your full name" required />
+              </div>
+              <div class="field">
+                <label for="cp-email">Email</label>
+                <input class="input" id="cp-email" name="email" type="email" placeholder="you@example.com" required />
+              </div>
+              <div class="field full">
+                <label for="cp-subject">Subject</label>
+                <input class="input" id="cp-subject" name="subject" type="text" placeholder="How can we help?" required />
+              </div>
+              <div class="field full">
+                <label for="cp-message">Message</label>
+                <textarea class="textarea" id="cp-message" name="message" placeholder="Write your message here..." required></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">
+              Send Message
+              <span data-icon="arrowRight" data-size="18"></span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    (function () {
+      var U = window.AlfaKUtils;
+      var cfg = window.ALFAK_CONFIG;
+      window.AlfaKUI.init("contact");
+      Array.prototype.forEach.call(document.querySelectorAll("[data-icon]"), function (el) {
+        el.innerHTML = window.AlfaKIcons.icon(el.getAttribute("data-icon"), Number(el.getAttribute("data-size")) || 20);
+      });
+      var emailEl = document.getElementById("contactPageEmail");
+      if (emailEl) {
+        emailEl.innerHTML = U.isEmailConfigured(cfg.officialEmail)
+          ? '<a href="mailto:' + U.escapeHtml(cfg.officialEmail) + '" style="color:#fff;text-decoration:underline;">' + U.escapeHtml(cfg.officialEmail) + "</a>"
+          : U.escapeHtml(cfg.officialEmail);
+      }
+      window.AlfaKUI.bindContactForm(
+        document.getElementById("contactPageForm"),
+        document.getElementById("contactFormStatus")
+      );
+    })();
+  </script>
+</body>
+</html>
