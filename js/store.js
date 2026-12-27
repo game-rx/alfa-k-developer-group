@@ -46,6 +46,9 @@ window.AlfaKStore = (function () {
       p.allowDownload = false;
       p.downloadUrl = "";
       p.directFileUrl = "";
+      p.apkFileRef = "";
+      p.apkFileName = "";
+      p.apkSha256 = "";
       p.downloadStatus = "showcase-only";
       p.fileSize = "";
     } else {
@@ -53,6 +56,9 @@ window.AlfaKStore = (function () {
       p.allowDownload = true;
       p.downloadUrl = String(p.downloadUrl || "").trim();
       p.directFileUrl = String(p.directFileUrl || "").trim();
+      p.apkFileRef = String(p.apkFileRef || "").trim();
+      p.apkFileName = String(p.apkFileName || "").trim();
+      p.apkSha256 = String(p.apkSha256 || "").trim();
       p.fileSize = String(p.fileSize || "").trim();
       var rawStatus = String(p.downloadStatus || "auto");
       p.downloadStatus =
@@ -103,6 +109,9 @@ window.AlfaKStore = (function () {
     base.featured = true;
     delete base.downloadUrl;
     delete base.directFileUrl;
+    delete base.apkFileRef;
+    delete base.apkFileName;
+    delete base.apkSha256;
     delete base.apkUrl;
     delete base.exeUrl;
     return base;

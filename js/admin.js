@@ -117,7 +117,8 @@
     var session = Auth.getSession();
     var role = session ? session.role : "support";
     var isOwner = role === "owner";
-    var canEditCatalog = role === "owner" || role === "editor";
+    var isLeaderOrOwner = role === "owner" || role === "leader";
+    var canEditCatalog = role === "owner" || role === "leader" || role === "editor";
     var inquiries = Store.getInquiries();
     var pubCount = c.products.filter(function (p) { return p.published; }).length;
     var draftCount = c.products.length - pubCount;
@@ -125,12 +126,14 @@
 
     // Guard disallowed tabs gracefully
     if (state.tab === "team" && !isOwner) state.tab = "inquiries";
+    if (state.tab === "apk" && !isLeaderOrOwner) state.tab = canEditCatalog ? "products" : "inquiries";
     if ((state.tab === "products" || state.tab === "dukaan" || state.tab === "upcoming") && !canEditCatalog) {
       state.tab = "inquiries";
     }
 
     var tabContent = "";
     if (state.tab === "products") tabContent = renderProductsTab();
+    else if (state.tab === "apk") tabContent = renderApkTab();
     else if (state.tab === "dukaan") tabContent = renderDukaanTab();
     else if (state.tab === "upcoming") tabContent = renderUpcomingTab();
     else if (state.tab === "inquiries") tabContent = renderInquiriesTab(inquiries);
@@ -160,6 +163,7 @@
       "</div>" +
       '<nav class="admin-tabs" aria-label="Workspace Sections">' +
       (canEditCatalog ? tabBtn("products", "layers", "Apps & Games") : "") +
+      (isLeaderOrOwner ? tabBtn("apk", "upload", "APK Uploads") : "") +
       (canEditCatalog ? tabBtn("dukaan", "monitor", "Dukaan Hisaab ERP") : "") +
       (canEditCatalog ? tabBtn("upcoming", "sparkles", "Upcoming Projects") : "") +
       tabBtn("inquiries", "inbox", "Inquiries (" + inquiries.length + ")") +
@@ -272,6 +276,16 @@
       '<div class="field"><label>Promotional Images (Upload Images)</label><input type="file" id="pe-promo-file" accept="image/*" multiple /><div class="thumb-row">' + (promoThumbs || '<span class="field-hint">No promo images added yet.</span>') + "</div></div>" +
       '<div class="field"><label for="pe-dl-ext">External Download Link (Play Store / Itch / Official Mirror)</label><input class="input" id="pe-dl-ext" name="downloadUrl" value="' + U.escapeHtml(d.downloadUrl) + '" placeholder="Leave blank if unavailable (shows Coming Soon)" /></div>' +
       '<div class="field"><label for="pe-dl-dir">Direct Hosted File URL (.apk / .zip / .exe)</label><input class="input" id="pe-dl-dir" name="directFileUrl" value="' + U.escapeHtml(d.directFileUrl) + '" placeholder="Optional hosted file URL" /></div>' +
+      (Auth.hasRole(["owner", "leader"])
+        ? '<div class="field full"><label for="pe-apk-file">Direct APK Upload (Team Leader / Owner Only — Browser Storage)</label>' +
+          '<input type="file" id="pe-apk-file" accept=".apk,application/vnd.android.package-archive" />' +
+          '<div class="field-hint">' +
+          (d.apkFileRef
+            ? 'Attached: <strong class="mono">' + U.escapeHtml(d.apkFileName || "release.apk") + '</strong> (' + U.escapeHtml(d.fileSize || "size saved") + ') ' +
+              '<button type="button" class="btn btn-danger btn-sm" id="removeInlineApkBtn" style="margin-left:8px;padding:4px 9px;font-size:0.75rem;">Remove APK</button>'
+            : "Uploads .apk into browser storage with auto file size & SHA-256 checksum. For public multi-device downloads, use the APK Uploads tab → GitHub Releases.") +
+          "</div></div>"
+        : "") +
       '<div class="field"><label for="pe-dl-status">Download Button Status</label><select class="select" id="pe-dl-status" name="downloadStatus">' +
       opt("auto", "Auto (Available if URL present, else Coming Soon)", d.downloadStatus) +
       opt("coming-soon", "Force: Coming Soon", d.downloadStatus) +
@@ -286,6 +300,95 @@
       '<button type="submit" class="btn btn-primary">' + I.icon("check", 16) + " Save Product</button>" +
       '<button type="button" class="btn btn-outline-light" id="cancelProductBtn2">Cancel</button>' +
       "</div></form></div>"
+    );
+  }
+
+  /* --------------------------------------------------------------------------
+     Tab: APK Uploads (Team Leader & Owner Only — Dukaan Hisaab ERP Excluded!)
+     -------------------------------------------------------------------------- */
+  function renderApkTab() {
+    var eligible = state.catalog.products.filter(function (p) {
+      return !p.showcaseOnly && !Store.isDukaanSlug(p.slug);
+    });
+    var productOpts = eligible.map(function (p) {
+      return '<option value="' + U.escapeHtml(p.id) + '">' + U.escapeHtml(p.name) + " (" + U.escapeHtml(p.category) + " · v" + U.escapeHtml(p.version || "—") + ")</option>";
+    }).join("");
+
+    var apkRows = eligible.map(function (p) {
+      var dl = UI.getDownloadState(p);
+      var source = p.directFileUrl
+        ? '<span class="badge badge-green">Public URL</span>'
+        : p.apkFileRef
+          ? '<span class="badge badge-blue">Browser APK</span>'
+          : p.downloadUrl
+            ? '<span class="badge badge-green">External Link</span>'
+            : '<span class="badge badge-slate">No APK</span>';
+      return (
+        "<tr>" +
+        '<td><strong>' + U.escapeHtml(p.name) + '</strong><div class="field-hint">' + U.escapeHtml(p.apkFileName || p.category) + "</div></td>" +
+        '<td>' + U.escapeHtml(p.version || "—") + "</td>" +
+        '<td class="mono" style="font-size:0.84rem;">' + U.escapeHtml(p.fileSize || "—") + "</td>" +
+        "<td>" + source + "</td>" +
+        '<td class="mono" style="font-size:0.72rem;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="' + U.escapeHtml(p.apkSha256 || "") + '">' + U.escapeHtml(p.apkSha256 ? p.apkSha256.slice(0, 16) + "…" : "—") + "</td>" +
+        '<td><div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+        '<a href="product.html?slug=' + encodeURIComponent(p.slug) + '" target="_blank" class="btn btn-outline-light btn-sm">' + I.icon("externalLink", 14) + " Open</a>" +
+        (p.apkFileRef ? '<button type="button" class="btn btn-danger btn-sm" data-action="rm-prod-apk" data-id="' + U.escapeHtml(p.id) + '">' + I.icon("trash", 14) + " Remove APK</button>" : "") +
+        "</div></td></tr>"
+      );
+    }).join("");
+
+    return (
+      '<div class="lock-banner">' +
+      I.icon("shield", 20) +
+      '<div><strong>Team Leader APK Release Center:</strong> Upload Android <code>.apk</code> builds for published Apps &amp; Games. <strong>Dukaan Hisaab ERP is strictly excluded</strong> and can never receive an APK or download link.</div>' +
+      "</div>" +
+      '<div class="grid-2">' +
+      '<div class="admin-card">' +
+      '<h2 style="margin-bottom:6px;">1. Upload APK File (Browser Storage)</h2>' +
+      '<p class="text-muted-light" style="font-size:0.88rem;margin-bottom:16px;">Attach an <code>.apk</code> file (max 200 MB) right now with auto file-size detection &amp; SHA-256 checksum. Note: Browser-stored APKs work on this device/browser immediately; for public visitors everywhere, use <strong>GitHub Releases</strong> on the right.</p>' +
+      '<div id="apkLocalAlert"></div>' +
+      '<form id="apkLocalForm">' +
+      '<div class="field"><label for="apk-target">Target App / Game *</label>' +
+      (eligible.length
+        ? '<select class="select" id="apk-target" name="targetId">' + productOpts + '<option value="__new__">+ Create New Android App Entry</option></select>'
+        : '<select class="select" id="apk-target" name="targetId"><option value="__new__">+ Create New Android App Entry</option></select>') +
+      "</div>" +
+      '<div id="apkNewAppFields" style="' + (eligible.length ? "display:none;" : "") + '">' +
+      '<div class="field"><label for="apk-new-name">New Android App Name *</label><input class="input" id="apk-new-name" name="newName" placeholder="e.g. Alfa K Utility App" /></div>' +
+      '<div class="field"><label for="apk-new-cat">Category</label><select class="select" id="apk-new-cat" name="newCategory"><option value="Android Apps">Android Apps</option><option value="Mobile Games">Mobile Games</option></select></div>' +
+      "</div>" +
+      '<div class="form-grid">' +
+      '<div class="field"><label for="apk-ver">Version *</label><input class="input" id="apk-ver" name="version" placeholder="e.g. 1.0.0" required /></div>' +
+      '<div class="field"><label for="apk-file">Select .apk File *</label><input class="input" id="apk-file" name="apkFile" type="file" accept=".apk,application/vnd.android.package-archive" required /></div>' +
+      "</div>" +
+      '<div class="field"><label for="apk-notes">What\'s New (Release Notes)</label><textarea class="textarea" id="apk-notes" name="whatsNew" style="min-height:76px;" placeholder="Key changes in this APK build..."></textarea></div>' +
+      '<button type="submit" class="btn btn-primary" id="apkLocalSubmitBtn">' + I.icon("upload", 16) + " Upload &amp; Attach APK</button>" +
+      "</form></div>" +
+      '<div class="admin-card">' +
+      '<h2 style="margin-bottom:6px;">2. Publish APK to GitHub Releases (Public Link)</h2>' +
+      '<p class="text-muted-light" style="font-size:0.88rem;margin-bottom:14px;">Upload your APK directly to <strong>game-rx/alfa-k-developer-group</strong> Releases so every visitor on any phone gets a real public HTTPS download link (supports APKs up to 2 GB).</p>' +
+      '<div style="margin-bottom:16px;"><a href="https://github.com/game-rx/alfa-k-developer-group/releases/new" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">' + I.icon("externalLink", 14) + " Open GitHub Releases Page</a></div>" +
+      '<div id="apkGhAlert"></div>' +
+      '<form id="apkGhForm">' +
+      '<div class="field"><label for="gh-target">Attach Release URL to App / Game *</label>' +
+      (eligible.length
+        ? '<select class="select" id="gh-target" name="targetId">' + productOpts + "</select>"
+        : '<div class="field-hint">First create an App/Game in <strong>Apps &amp; Games</strong> or using the uploader on the left.</div>') +
+      "</div>" +
+      '<div class="form-grid">' +
+      '<div class="field"><label for="gh-tag">Release Tag *</label><input class="input" id="gh-tag" name="tag" placeholder="e.g. v1.0.0" required /></div>' +
+      '<div class="field"><label for="gh-file">Select .apk File *</label><input class="input" id="gh-file" name="apkFile" type="file" accept=".apk,application/vnd.android.package-archive" required /></div>' +
+      "</div>" +
+      '<div class="field"><label for="gh-token">GitHub Personal Access Token (Session Only — Never Saved)</label><input class="input" id="gh-token" name="token" type="password" autocomplete="off" placeholder="ghp_... (repo scope)" required />' +
+      '<div class="field-hint">Token stays in memory/session only and is cleared on Sign Out.</div></div>' +
+      '<button type="submit" class="btn btn-navy" id="apkGhSubmitBtn"' + (eligible.length ? "" : " disabled") + ">" + I.icon("upload", 16) + " Upload APK to GitHub Releases</button>" +
+      "</form></div></div>" +
+      '<div class="admin-card">' +
+      '<h2 style="margin-bottom:12px;">Attached APK &amp; Release Status</h2>' +
+      (apkRows
+        ? '<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>App / Game</th><th>Version</th><th>Size</th><th>Source</th><th>SHA-256</th><th>Actions</th></tr></thead><tbody>' + apkRows + "</tbody></table></div>"
+        : '<div class="empty-state" style="padding:32px 20px;"><h3>No Downloadable Apps or Games Yet</h3><p>Upload your first Android APK using the form above to automatically create and attach a release entry.</p></div>') +
+      "</div>"
     );
   }
 
@@ -413,6 +516,7 @@
         '<td><strong>' + U.escapeHtml(m.name) + '</strong>' + (isSelf ? ' <span class="badge badge-blue">You</span>' : "") + '<div class="field-hint mono">' + U.escapeHtml(m.email) + "</div></td>" +
         '<td><select class="select" style="padding:6px 10px;width:auto;" data-action="role-member" data-id="' + U.escapeHtml(m.id) + '"' + (isSelf ? " disabled" : "") + ">" +
         opt("owner", "Owner", m.role) +
+        opt("leader", "Team Leader", m.role) +
         opt("editor", "Editor", m.role) +
         opt("support", "Support", m.role) +
         "</select></td>" +
@@ -436,9 +540,10 @@
       '<div class="field"><label for="tm-name">Full Name *</label><input class="input" id="tm-name" name="name" placeholder="Team member name" required /></div>' +
       '<div class="field"><label for="tm-email">Email Address *</label><input class="input" id="tm-email" name="email" type="email" placeholder="member@domain.com" required /></div>' +
       '<div class="field"><label for="tm-role">Role</label><select class="select" id="tm-role" name="role">' +
-      opt("editor", "Editor — Apps, Games, ERP Showcase & Upcoming", "editor") +
-      opt("support", "Support — Inquiries Inbox Only", "editor") +
-      opt("owner", "Owner — Full Access incl. Team Management", "editor") +
+      opt("leader", "Team Leader — APK Uploads, Apps, Games, Upcoming & Inquiries", "leader") +
+      opt("editor", "Editor — Apps, Games, ERP Showcase & Upcoming", "leader") +
+      opt("support", "Support — Inquiries Inbox Only", "leader") +
+      opt("owner", "Owner — Full Access incl. Team Management", "leader") +
       "</select></div>" +
       '<div class="field"><label for="tm-pass">Temporary Password (min 8 chars) *</label><input class="input" id="tm-pass" name="password" type="password" placeholder="Min 8 characters" required /></div>' +
       "</div>" +
@@ -552,6 +657,8 @@
           });
         });
       });
+    } else if (state.tab === "apk") {
+      bindApkTabHandlers();
     } else if (state.tab === "dukaan") {
       var dkForm = document.getElementById("dukaanEditorForm");
       var dkFile = document.getElementById("dk-shots-file");
@@ -838,6 +945,46 @@
       });
     });
 
+    var inlineApk = document.getElementById("pe-apk-file");
+    if (inlineApk) {
+      inlineApk.addEventListener("change", function (e) {
+        var f = e.target.files[0];
+        if (!f) return;
+        syncProductDraftFromForm(form);
+        if (Store.isDukaanSlug(state.productDraft.name)) {
+          UI.toast("Dukaan Hisaab ERP cannot have an APK upload.", true);
+          e.target.value = "";
+          return;
+        }
+        UI.toast("Saving APK & computing SHA-256...");
+        U.saveUploadedApk(f).then(function (meta) {
+          state.productDraft.apkFileRef = meta.ref;
+          state.productDraft.apkFileName = meta.fileName;
+          state.productDraft.apkSha256 = meta.sha256;
+          state.productDraft.fileSize = meta.sizeText;
+          UI.toast("APK attached: " + meta.fileName + " (" + meta.sizeText + ")");
+          renderDashboard();
+        }).catch(function (err) {
+          UI.toast(err.message, true);
+        });
+      });
+    }
+
+    var rmInlineApk = document.getElementById("removeInlineApkBtn");
+    if (rmInlineApk) {
+      rmInlineApk.addEventListener("click", function () {
+        syncProductDraftFromForm(form);
+        var oldRef = state.productDraft.apkFileRef;
+        state.productDraft.apkFileRef = "";
+        state.productDraft.apkFileName = "";
+        state.productDraft.apkSha256 = "";
+        U.deleteStoredAsset(oldRef).then(function () {
+          UI.toast("Attached APK removed.");
+          renderDashboard();
+        });
+      });
+    }
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       syncProductDraftFromForm(form);
@@ -912,6 +1059,193 @@
         state.editingUpcomingId = null;
         UI.toast("Upcoming project saved.");
         renderDashboard();
+      });
+    });
+  }
+
+  function bindApkTabHandlers() {
+    var targetSel = document.getElementById("apk-target");
+    var newFields = document.getElementById("apkNewAppFields");
+    if (targetSel && newFields) {
+      targetSel.addEventListener("change", function () {
+        newFields.style.display = targetSel.value === "__new__" ? "" : "none";
+      });
+    }
+
+    var localForm = document.getElementById("apkLocalForm");
+    var localAlert = document.getElementById("apkLocalAlert");
+    if (localForm) {
+      localForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var file = localForm.elements.apkFile.files[0];
+        var version = localForm.elements.version.value.trim();
+        var notes = localForm.elements.whatsNew.value.trim();
+        var targetId = localForm.elements.targetId.value;
+        var submitBtn = document.getElementById("apkLocalSubmitBtn");
+
+        if (!file) {
+          localAlert.innerHTML = '<div class="alert alert-error">Please select a valid .apk file.</div>';
+          return;
+        }
+        var targetProduct = null;
+        if (targetId === "__new__") {
+          var newName = (localForm.elements.newName.value || "").trim();
+          if (!newName) {
+            localAlert.innerHTML = '<div class="alert alert-error">Please enter a name for the new Android App.</div>';
+            return;
+          }
+          if (Store.isDukaanSlug(newName)) {
+            localAlert.innerHTML = '<div class="alert alert-error">Dukaan Hisaab ERP is showcase-only and cannot have an APK.</div>';
+            return;
+          }
+          targetProduct = {
+            name: newName,
+            category: localForm.elements.newCategory.value || "Android Apps",
+            platform: "Android",
+            shortDescription: "Official Android release from Alfa K Developer Group.",
+            description: "Official Android APK published by Alfa K Developer Group.",
+            published: true,
+            featured: true,
+            downloadStatus: "auto"
+          };
+        } else {
+          targetProduct = state.catalog.products.find(function (p) { return p.id === targetId; });
+          if (!targetProduct || targetProduct.showcaseOnly) {
+            localAlert.innerHTML = '<div class="alert alert-error">Selected product cannot accept an APK upload.</div>';
+            return;
+          }
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Uploading & hashing APK...";
+        U.saveUploadedApk(file).then(function (meta) {
+          var oldRef = targetProduct.apkFileRef;
+          targetProduct.apkFileRef = meta.ref;
+          targetProduct.apkFileName = meta.fileName;
+          targetProduct.apkSha256 = meta.sha256;
+          targetProduct.fileSize = meta.sizeText;
+          targetProduct.version = version || targetProduct.version || "1.0.0";
+          targetProduct.releaseDate = new Date().toISOString().slice(0, 10);
+          if (notes) targetProduct.whatsNew = notes;
+          return Store.saveProduct(targetProduct).then(function (cat) {
+            if (oldRef && oldRef !== meta.ref) return U.deleteStoredAsset(oldRef).then(function () { return cat; });
+            return cat;
+          }).then(function (cat) {
+            state.catalog = cat;
+            UI.toast("APK uploaded & attached: " + meta.fileName);
+            renderDashboard();
+          });
+        }).catch(function (err) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = I.icon("upload", 16) + " Upload &amp; Attach APK";
+          localAlert.innerHTML = '<div class="alert alert-error">' + U.escapeHtml(err.message) + "</div>";
+        });
+      });
+    }
+
+    var ghForm = document.getElementById("apkGhForm");
+    var ghAlert = document.getElementById("apkGhAlert");
+    if (ghForm) {
+      ghForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var file = ghForm.elements.apkFile.files[0];
+        var tag = ghForm.elements.tag.value.trim();
+        var token = ghForm.elements.token.value.trim();
+        var targetId = ghForm.elements.targetId.value;
+        var submitBtn = document.getElementById("apkGhSubmitBtn");
+        var targetProduct = state.catalog.products.find(function (p) { return p.id === targetId; });
+
+        if (!targetProduct || targetProduct.showcaseOnly) {
+          ghAlert.innerHTML = '<div class="alert alert-error">Select a valid App or Game (not Dukaan Hisaab ERP).</div>';
+          return;
+        }
+        if (!file || !/\.apk$/i.test(file.name)) {
+          ghAlert.innerHTML = '<div class="alert alert-error">Only Android .apk files can be uploaded.</div>';
+          return;
+        }
+        if (!tag || !token) {
+          ghAlert.innerHTML = '<div class="alert alert-error">Release tag and GitHub token are required.</div>';
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Creating GitHub Release...";
+        var repo = "game-rx/alfa-k-developer-group";
+        var headers = {
+          "Authorization": "Bearer " + token,
+          "Accept": "application/vnd.github+json",
+          "Content-Type": "application/json"
+        };
+
+        U.computeSha256(file).then(function (sha256) {
+          return fetch("https://api.github.com/repos/" + repo + "/releases", {
+            method: "POST",
+            headers: headers,
+            body: JSON.stringify({
+              tag_name: tag,
+              name: targetProduct.name + " " + tag,
+              body: "Official Android APK release for " + targetProduct.name + (sha256 ? "\n\nSHA-256: `" + sha256 + "`" : ""),
+              draft: false,
+              prerelease: false
+            })
+          }).then(function (res) {
+            return res.json().then(function (data) {
+              if (!res.ok) throw new Error(data.message || "Could not create GitHub Release.");
+              return data;
+            });
+          }).then(function (release) {
+            submitBtn.textContent = "Uploading APK binary...";
+            var uploadBase = release.upload_url.split("{")[0];
+            return fetch(uploadBase + "?name=" + encodeURIComponent(file.name), {
+              method: "POST",
+              headers: {
+                "Authorization": "Bearer " + token,
+                "Content-Type": "application/vnd.android.package-archive"
+              },
+              body: file
+            }).then(function (res) {
+              return res.json().then(function (asset) {
+                if (!res.ok) throw new Error(asset.message || "APK binary upload failed.");
+                return asset;
+              });
+            }).then(function (asset) {
+              targetProduct.directFileUrl = asset.browser_download_url;
+              targetProduct.apkFileName = asset.name;
+              targetProduct.fileSize = U.formatFileSize(asset.size || file.size);
+              targetProduct.version = tag.replace(/^v/i, "");
+              targetProduct.releaseDate = new Date().toISOString().slice(0, 10);
+              if (sha256) targetProduct.apkSha256 = sha256;
+              return Store.saveProduct(targetProduct).then(function (cat) {
+                state.catalog = cat;
+                ghForm.elements.token.value = "";
+                UI.toast("APK published to GitHub Releases!");
+                renderDashboard();
+              });
+            });
+          });
+        }).catch(function (err) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = I.icon("upload", 16) + " Upload APK to GitHub Releases";
+          ghAlert.innerHTML = '<div class="alert alert-error">' + U.escapeHtml(err.message) + "</div>";
+        });
+      });
+    }
+
+    Array.prototype.forEach.call(root.querySelectorAll("[data-action='rm-prod-apk']"), function (btn) {
+      btn.addEventListener("click", function () {
+        var found = state.catalog.products.find(function (p) { return p.id === btn.getAttribute("data-id"); });
+        if (!found || !confirm("Remove the browser-stored APK from " + found.name + "?")) return;
+        var oldRef = found.apkFileRef;
+        found.apkFileRef = "";
+        found.apkFileName = "";
+        found.apkSha256 = "";
+        Store.saveProduct(found).then(function (cat) {
+          return U.deleteStoredAsset(oldRef).then(function () { return cat; });
+        }).then(function (cat) {
+          state.catalog = cat;
+          UI.toast("Browser-stored APK removed.");
+          renderDashboard();
+        });
       });
     });
   }

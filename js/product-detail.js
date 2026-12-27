@@ -46,12 +46,20 @@
       : '<div class="product-logo" style="width:82px;height:82px;border-radius:18px;font-size:1.8rem;">' + U.escapeHtml((product.name || "AK").slice(0, 2).toUpperCase()) + "</div>";
 
     var dlButtonHtml = dl.available
-      ? '<a href="' + U.escapeHtml(dl.url) + '" class="btn btn-primary btn-lg" style="width:100%;" ' +
-        (dl.isExternal ? 'target="_blank" rel="noopener noreferrer"' : "download") + ">" +
-        I.icon(dl.isExternal ? "externalLink" : "download", 18) + " " + U.escapeHtml(dl.label) + "</a>"
+      ? (dl.isLocalApk
+          ? '<button type="button" id="localApkDownloadBtn" class="btn btn-primary btn-lg" style="width:100%;">' +
+            I.icon("download", 18) + " " + U.escapeHtml(dl.label) + "</button>" +
+            '<p class="field-hint" style="text-align:center;margin:8px 0 0;">Stored APK: ' + U.escapeHtml(dl.fileName || "release.apk") + "</p>"
+          : '<a href="' + U.escapeHtml(dl.url) + '" class="btn btn-primary btn-lg" style="width:100%;" ' +
+            (dl.isExternal ? 'target="_blank" rel="noopener noreferrer"' : "download") + ">" +
+            I.icon(dl.isExternal ? "externalLink" : "download", 18) + " " + U.escapeHtml(dl.label) + "</a>")
       : '<button type="button" class="btn btn-outline-light btn-lg is-disabled" style="width:100%;" disabled>' +
         I.icon("clock", 18) + " " + U.escapeHtml(dl.label) + "</button>" +
         '<p class="field-hint" style="text-align:center;margin:8px 0 0;">No verified download link is currently available for this release.</p>';
+
+    var checksumHtml = product.apkSha256
+      ? '<div class="spec-row" style="flex-direction:column;align-items:flex-start;gap:4px;"><span class="spec-label">APK SHA-256</span><span class="mono" style="font-size:0.7rem;word-break:break-all;color:var(--slate-600);">' + U.escapeHtml(product.apkSha256) + "</span></div>"
+      : "";
 
     var featuresHtml = (product.features && product.features.length)
       ? '<section style="margin-top:40px;"><h2 style="font-size:1.5rem;">Main Features</h2><ul class="feature-list">' +
@@ -124,6 +132,7 @@
       '<div class="spec-row"><span class="spec-label">Version</span><span class="spec-val mono">' + U.escapeHtml(product.version || "TBA") + "</span></div>" +
       '<div class="spec-row"><span class="spec-label">File Size</span><span class="spec-val mono">' + U.escapeHtml(product.fileSize || "Not specified") + "</span></div>" +
       '<div class="spec-row"><span class="spec-label">Release Date</span><span class="spec-val">' + U.escapeHtml(product.releaseDate ? U.formatDate(product.releaseDate) : "TBA") + "</span></div>" +
+      checksumHtml +
       "</div>" +
       dlButtonHtml +
       '<a href="contact.html?subject=' + encodeURIComponent(product.name + " Support") + '" class="btn btn-outline-light" style="width:100%;margin-top:12px;">' +
@@ -137,6 +146,31 @@
         UI.openLightbox(img ? img.src : btn.getAttribute("data-src"), btn.getAttribute("data-caption"));
       });
     });
+
+    var localApkBtn = document.getElementById("localApkDownloadBtn");
+    if (localApkBtn && dl.isLocalApk) {
+      localApkBtn.addEventListener("click", function () {
+        localApkBtn.disabled = true;
+        localApkBtn.textContent = "Preparing APK...";
+        U.getStoredApk(dl.url).then(function (record) {
+          localApkBtn.disabled = false;
+          localApkBtn.innerHTML = I.icon("download", 18) + " " + U.escapeHtml(dl.label);
+          if (!record || !record.blob) {
+            UI.toast("APK file not found in this browser. Upload it to GitHub Releases for public downloads.", true);
+            return;
+          }
+          var objUrl = URL.createObjectURL(record.blob);
+          var a = document.createElement("a");
+          a.href = objUrl;
+          a.download = record.name || dl.fileName || "release.apk";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(objUrl); }, 5000);
+          UI.toast("APK download started.");
+        });
+      });
+    }
 
     U.hydrateMediaElements(root);
     UI.initReveal();

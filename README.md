@@ -11,8 +11,8 @@ A complete, responsive, zero-build official software and game publishing website
 - **`upcoming.html`** — Upcoming Projects hub with logo, poster, preview video, expected status, and *Coming Soon* badge
 - **`about.html`** — About Alfa K Developer Group
 - **`contact.html`** — Contact form with subject prefill support
-- **`team.html`** — Dedicated **Team Login Portal** (PBKDF2-SHA256 authenticated login with `Owner`, `Editor`, and `Support` roles)
-- **`admin.html`** — Role-aware Team & Owner Console (Apps/Games CRUD, publish/unpublish, image uploads, YouTube/video links, download links, locked Dukaan Hisaab showcase editor, Upcoming Projects CRUD, Contact Inquiries inbox, **Team Members Management** for Owners, Export/Import `catalog.json`)
+- **`team.html`** — Dedicated **Team Login Portal** (PBKDF2-SHA256 authenticated login with `Owner`, `Team Leader`, `Editor`, and `Support` roles)
+- **`admin.html`** — Role-aware Team & Owner Console (Apps/Games CRUD, **Team Leader APK Upload Center** with Browser IndexedDB `.apk` storage + SHA-256 checksum AND **GitHub Releases** public APK publisher, publish/unpublish, image uploads, YouTube/video links, download links, locked Dukaan Hisaab showcase editor, Upcoming Projects CRUD, Contact Inquiries inbox, **Team Members Management** for Owners, Export/Import `catalog.json`)
 - **`sitemap.xml`**, **`robots.txt`**, **`404.html`** — SEO & error handling
 
 ## Live Site

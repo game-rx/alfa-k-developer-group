@@ -288,25 +288,37 @@ window.AlfaKUI = (function () {
 
   function getDownloadState(p) {
     if (!p || p.showcaseOnly || p.allowDownload === false) {
-      return { available: false, url: "", isExternal: false, label: "Showcase Only" };
+      return { available: false, url: "", isExternal: false, isLocalApk: false, label: "Showcase Only" };
     }
     var extUrl = U.sanitizeUrl(p.downloadUrl, false);
     var dirUrl = U.sanitizeUrl(p.directFileUrl, false);
+    var localApk = p.apkFileRef && p.apkFileRef.indexOf("idb-apk:") === 0 ? p.apkFileRef : "";
     var chosen = extUrl || dirUrl;
     if (p.downloadStatus === "coming-soon") {
-      return { available: false, url: "", isExternal: false, label: "Coming Soon" };
+      return { available: false, url: "", isExternal: false, isLocalApk: false, label: "Coming Soon" };
     }
     if (p.downloadStatus === "unavailable") {
-      return { available: false, url: "", isExternal: false, label: "Download Unavailable" };
+      return { available: false, url: "", isExternal: false, isLocalApk: false, label: "Download Unavailable" };
+    }
+    if (localApk && !chosen) {
+      return {
+        available: true,
+        url: localApk,
+        isExternal: false,
+        isLocalApk: true,
+        fileName: p.apkFileName || (p.slug + ".apk"),
+        label: "Download APK"
+      };
     }
     if (!chosen) {
-      return { available: false, url: "", isExternal: false, label: "Coming Soon" };
+      return { available: false, url: "", isExternal: false, isLocalApk: false, label: "Coming Soon" };
     }
     return {
       available: true,
       url: chosen,
       isExternal: Boolean(extUrl),
-      label: extUrl ? "Download Now" : "Download File"
+      isLocalApk: false,
+      label: extUrl ? "Download Now" : "Download APK / File"
     };
   }
 

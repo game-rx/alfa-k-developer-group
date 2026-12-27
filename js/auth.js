@@ -10,7 +10,7 @@ window.AlfaKAuth = (function () {
   var MEMBERS_KEY = "alfak_team_members_v1";
   var SESSION_KEY = "alfak_admin_session_v1";
   var ITERATIONS = 120000;
-  var VALID_ROLES = ["owner", "editor", "support"];
+  var VALID_ROLES = ["owner", "leader", "editor", "support"];
 
   function toHex(buffer) {
     var bytes = new Uint8Array(buffer);
@@ -354,6 +354,7 @@ window.AlfaKAuth = (function () {
 
   function roleLabel(role) {
     if (role === "owner") return "Owner";
+    if (role === "leader") return "Team Leader";
     if (role === "editor") return "Editor";
     if (role === "support") return "Support";
     return "Member";

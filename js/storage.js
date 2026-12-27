@@ -34,7 +34,7 @@ window.AlfaKUtils = (function () {
     if (!raw || typeof raw !== "string") return "";
     var url = raw.trim();
     if (!url) return "";
-    if (allowIdb && url.indexOf("idb:") === 0) return url;
+    if (allowIdb && (url.indexOf("idb:") === 0 || url.indexOf("idb-apk:") === 0)) return url;
     if (url.indexOf("data:image/") === 0) return url;
     // Allow safe relative asset paths (e.g. assets/images/...)
     if (/^[a-zA-Z0-9_\-./]+$/.test(url) && url.indexOf("..") === -1 && url.indexOf("//") !== 0) {
@@ -191,6 +191,111 @@ window.AlfaKUtils = (function () {
     });
   }
 
+  function formatFileSize(bytes) {
+    var b = Number(bytes) || 0;
+    if (b < 1024) return b + " B";
+    if (b < 1024 * 1024) return (b / 1024).toFixed(1) + " KB";
+    if (b < 1024 * 1024 * 1024) return (b / (1024 * 1024)).toFixed(2) + " MB";
+    return (b / (1024 * 1024 * 1024)).toFixed(2) + " GB";
+  }
+
+  function computeSha256(file) {
+    if (!window.crypto || !window.crypto.subtle || !file || !file.arrayBuffer) {
+      return Promise.resolve("");
+    }
+    return file.arrayBuffer().then(function (buf) {
+      return window.crypto.subtle.digest("SHA-256", buf);
+    }).then(function (hashBuf) {
+      var bytes = new Uint8Array(hashBuf);
+      var out = "";
+      for (var i = 0; i < bytes.length; i++) {
+        out += ("0" + bytes[i].toString(16)).slice(-2);
+      }
+      return out;
+    }).catch(function () {
+      return "";
+    });
+  }
+
+  function saveUploadedApk(file) {
+    if (!file) {
+      return Promise.reject(new Error("Please select an APK file."));
+    }
+    var name = String(file.name || "");
+    if (!/\.apk$/i.test(name)) {
+      return Promise.reject(new Error("Only Android .apk files are allowed here."));
+    }
+    if (file.size > 200 * 1024 * 1024) {
+      return Promise.reject(new Error("File is over 200 MB. Use the GitHub Releases uploader below for large APKs (up to 2 GB)."));
+    }
+    var id = generateId("apk");
+    var sizeText = formatFileSize(file.size);
+    return computeSha256(file).then(function (sha256) {
+      return openDb().then(function (db) {
+        return new Promise(function (resolve, reject) {
+          var tx = db.transaction(STORE_NAME, "readwrite");
+          tx.objectStore(STORE_NAME).put({
+            id: id,
+            kind: "apk",
+            blob: file,
+            name: name,
+            size: file.size,
+            sizeText: sizeText,
+            sha256: sha256,
+            createdAt: Date.now()
+          });
+          tx.oncomplete = function () {
+            resolve({
+              ref: "idb-apk:" + id,
+              fileName: name,
+              sizeBytes: file.size,
+              sizeText: sizeText,
+              sha256: sha256
+            });
+          };
+          tx.onerror = function () {
+            reject(tx.error || new Error("Could not store APK in browser storage."));
+          };
+        });
+      });
+    });
+  }
+
+  function getStoredApk(ref) {
+    if (!ref || ref.indexOf("idb-apk:") !== 0) {
+      return Promise.resolve(null);
+    }
+    var id = ref.slice(8);
+    return openDb().then(function (db) {
+      return new Promise(function (resolve) {
+        var tx = db.transaction(STORE_NAME, "readonly");
+        var req = tx.objectStore(STORE_NAME).get(id);
+        req.onsuccess = function () {
+          resolve(req.result || null);
+        };
+        req.onerror = function () {
+          resolve(null);
+        };
+      });
+    }).catch(function () {
+      return null;
+    });
+  }
+
+  function deleteStoredAsset(ref) {
+    if (!ref) return Promise.resolve();
+    var id = ref.indexOf("idb-apk:") === 0 ? ref.slice(8) : (ref.indexOf("idb:") === 0 ? ref.slice(4) : "");
+    if (!id) return Promise.resolve();
+    return openDb().then(function (db) {
+      return new Promise(function (resolve) {
+        var tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).delete(id);
+        tx.oncomplete = function () { resolve(); };
+        tx.onerror = function () { resolve(); };
+      });
+    }).catch(function () {});
+  }
+
   function resolveMediaUrl(ref) {
     if (!ref) return Promise.resolve("");
     if (ref.indexOf("idb:") !== 0) {
@@ -237,8 +342,13 @@ window.AlfaKUtils = (function () {
     sanitizeUrl: sanitizeUrl,
     parseYouTubeId: parseYouTubeId,
     formatDate: formatDate,
+    formatFileSize: formatFileSize,
+    computeSha256: computeSha256,
     isEmailConfigured: isEmailConfigured,
     saveUploadedImage: saveUploadedImage,
+    saveUploadedApk: saveUploadedApk,
+    getStoredApk: getStoredApk,
+    deleteStoredAsset: deleteStoredAsset,
     resolveMediaUrl: resolveMediaUrl,
     hydrateMediaElements: hydrateMediaElements
   };
