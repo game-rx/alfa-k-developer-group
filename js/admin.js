@@ -340,18 +340,47 @@
     return (
       '<div class="lock-banner">' +
       I.icon("shield", 20) +
-      '<div><strong>Team Leader APK Release Center:</strong> Upload Android <code>.apk</code> builds for published Apps &amp; Games. <strong>Dukaan Hisaab ERP is strictly excluded</strong> and can never receive an APK or download link.</div>' +
+      '<div><strong>Team Leader APK Release Center:</strong> Upload Android <code>.apk</code> builds for Apps &amp; Games. <strong>Dukaan Hisaab ERP is strictly excluded</strong> and can never receive an APK or download link.</div>' +
+      "</div>" +
+      '<div class="alert" style="background:var(--warning-bg);color:#92400e;border:1px solid rgba(217,119,6,0.35);">' +
+      I.icon("info", 20) +
+      '<span><strong>Sabhi visitors ko website par dikhane ke liye (Important):</strong> Local <em>Browser Storage</em> me upload kiya hua APK sirf aapke phone/browser me dikhta hai. Sabhi logo ko dikhane ke liye <strong>Option 1 (GitHub Releases + Auto-Publish)</strong> use karein — ye APK upload karke <code>data/catalog.json</code> automatically live update kar deta hai!</span>' +
       "</div>" +
       '<div class="grid-2">' +
+      '<div class="admin-card" style="border:2px solid var(--blue-500);">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">' +
+      '<span class="badge badge-green">Recommended · Public For Everyone</span>' +
+      '<a href="https://github.com/game-rx/alfa-k-developer-group/releases/new" target="_blank" rel="noopener" style="font-size:0.8rem;font-weight:600;color:var(--blue-600);">Open GitHub Releases ↗</a>' +
+      '</div>' +
+      '<h2 style="margin-bottom:6px;">1. Publish APK Live (GitHub Releases)</h2>' +
+      '<p class="text-muted-light" style="font-size:0.88rem;margin-bottom:14px;">Uploads your <code>.apk</code> (up to 2 GB) to <strong>game-rx/alfa-k-developer-group</strong> Releases AND automatically updates <code>data/catalog.json</code> so <strong>everyone on every phone/PC</strong> can see &amp; download it (~1 min).</p>' +
+      '<div id="apkGhAlert"></div>' +
+      '<form id="apkGhForm">' +
+      '<div class="field"><label for="gh-target">Target App / Game *</label>' +
+      '<select class="select" id="gh-target" name="targetId">' + productOpts + '<option value="__new__">+ Create New Android App / Game</option></select>' +
+      "</div>" +
+      '<div id="ghNewAppFields" style="' + (eligible.length ? "display:none;" : "") + '">' +
+      '<div class="field"><label for="gh-new-name">New App / Game Name *</label><input class="input" id="gh-new-name" name="newName" placeholder="e.g. Alfa K Utility App" /></div>' +
+      '<div class="field"><label for="gh-new-cat">Category</label><select class="select" id="gh-new-cat" name="newCategory"><option value="Android Apps">Android Apps</option><option value="Mobile Games">Mobile Games</option></select></div>' +
+      '<div class="field"><label for="gh-new-desc">Short Description</label><input class="input" id="gh-new-desc" name="newDesc" placeholder="Brief description shown to all visitors" /></div>' +
+      "</div>" +
+      '<div class="form-grid">' +
+      '<div class="field"><label for="gh-tag">Release Tag / Version *</label><input class="input" id="gh-tag" name="tag" placeholder="e.g. v1.0.0" required /></div>' +
+      '<div class="field"><label for="gh-file">Select .apk File *</label><input class="input" id="gh-file" name="apkFile" type="file" accept=".apk,application/vnd.android.package-archive" required /></div>' +
+      "</div>" +
+      '<div class="field"><label for="gh-notes">What\'s New (Optional)</label><textarea class="textarea" id="gh-notes" name="whatsNew" style="min-height:66px;" placeholder="Key changes in this release..."></textarea></div>' +
+      '<div class="field"><label for="gh-token">GitHub Personal Access Token (Session Only — Never Saved) *</label><input class="input" id="gh-token" name="token" type="password" autocomplete="off" placeholder="ghp_... (repo / contents + releases scope)" required />' +
+      '<div class="field-hint">Used only for this request, cleared immediately after upload.</div></div>' +
+      '<button type="submit" class="btn btn-primary" id="apkGhSubmitBtn" style="width:100%;">' + I.icon("upload", 16) + " Upload APK &amp; Publish Live to Everyone</button>" +
+      "</form></div>" +
       '<div class="admin-card">' +
-      '<h2 style="margin-bottom:6px;">1. Upload APK File (Browser Storage)</h2>' +
-      '<p class="text-muted-light" style="font-size:0.88rem;margin-bottom:16px;">Attach an <code>.apk</code> file (max 200 MB) right now with auto file-size detection &amp; SHA-256 checksum. Note: Browser-stored APKs work on this device/browser immediately; for public visitors everywhere, use <strong>GitHub Releases</strong> on the right.</p>' +
+      '<span class="badge badge-amber" style="margin-bottom:8px;">Private Device Preview Only</span>' +
+      '<h2 style="margin-bottom:6px;">2. Save APK Locally (Sirf Is Phone Me)</h2>' +
+      '<p class="text-muted-light" style="font-size:0.88rem;margin-bottom:16px;">⚠️ <strong>Warning:</strong> Files saved here stay in <em>this browser only</em> and are <strong>not visible to other visitors</strong>. Use this only for testing/preview before publishing with Option 1.</p>' +
       '<div id="apkLocalAlert"></div>' +
       '<form id="apkLocalForm">' +
       '<div class="field"><label for="apk-target">Target App / Game *</label>' +
-      (eligible.length
-        ? '<select class="select" id="apk-target" name="targetId">' + productOpts + '<option value="__new__">+ Create New Android App Entry</option></select>'
-        : '<select class="select" id="apk-target" name="targetId"><option value="__new__">+ Create New Android App Entry</option></select>') +
+      '<select class="select" id="apk-target" name="targetId">' + productOpts + '<option value="__new__">+ Create New Android App Entry</option></select>' +
       "</div>" +
       '<div id="apkNewAppFields" style="' + (eligible.length ? "display:none;" : "") + '">' +
       '<div class="field"><label for="apk-new-name">New Android App Name *</label><input class="input" id="apk-new-name" name="newName" placeholder="e.g. Alfa K Utility App" /></div>' +
@@ -361,33 +390,14 @@
       '<div class="field"><label for="apk-ver">Version *</label><input class="input" id="apk-ver" name="version" placeholder="e.g. 1.0.0" required /></div>' +
       '<div class="field"><label for="apk-file">Select .apk File *</label><input class="input" id="apk-file" name="apkFile" type="file" accept=".apk,application/vnd.android.package-archive" required /></div>' +
       "</div>" +
-      '<div class="field"><label for="apk-notes">What\'s New (Release Notes)</label><textarea class="textarea" id="apk-notes" name="whatsNew" style="min-height:76px;" placeholder="Key changes in this APK build..."></textarea></div>' +
-      '<button type="submit" class="btn btn-primary" id="apkLocalSubmitBtn">' + I.icon("upload", 16) + " Upload &amp; Attach APK</button>" +
-      "</form></div>" +
-      '<div class="admin-card">' +
-      '<h2 style="margin-bottom:6px;">2. Publish APK to GitHub Releases (Public Link)</h2>' +
-      '<p class="text-muted-light" style="font-size:0.88rem;margin-bottom:14px;">Upload your APK directly to <strong>game-rx/alfa-k-developer-group</strong> Releases so every visitor on any phone gets a real public HTTPS download link (supports APKs up to 2 GB).</p>' +
-      '<div style="margin-bottom:16px;"><a href="https://github.com/game-rx/alfa-k-developer-group/releases/new" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">' + I.icon("externalLink", 14) + " Open GitHub Releases Page</a></div>" +
-      '<div id="apkGhAlert"></div>' +
-      '<form id="apkGhForm">' +
-      '<div class="field"><label for="gh-target">Attach Release URL to App / Game *</label>' +
-      (eligible.length
-        ? '<select class="select" id="gh-target" name="targetId">' + productOpts + "</select>"
-        : '<div class="field-hint">First create an App/Game in <strong>Apps &amp; Games</strong> or using the uploader on the left.</div>') +
-      "</div>" +
-      '<div class="form-grid">' +
-      '<div class="field"><label for="gh-tag">Release Tag *</label><input class="input" id="gh-tag" name="tag" placeholder="e.g. v1.0.0" required /></div>' +
-      '<div class="field"><label for="gh-file">Select .apk File *</label><input class="input" id="gh-file" name="apkFile" type="file" accept=".apk,application/vnd.android.package-archive" required /></div>' +
-      "</div>" +
-      '<div class="field"><label for="gh-token">GitHub Personal Access Token (Session Only — Never Saved)</label><input class="input" id="gh-token" name="token" type="password" autocomplete="off" placeholder="ghp_... (repo scope)" required />' +
-      '<div class="field-hint">Token stays in memory/session only and is cleared on Sign Out.</div></div>' +
-      '<button type="submit" class="btn btn-navy" id="apkGhSubmitBtn"' + (eligible.length ? "" : " disabled") + ">" + I.icon("upload", 16) + " Upload APK to GitHub Releases</button>" +
+      '<div class="field"><label for="apk-notes">What\'s New (Release Notes)</label><textarea class="textarea" id="apk-notes" name="whatsNew" style="min-height:66px;" placeholder="Key changes in this APK build..."></textarea></div>' +
+      '<button type="submit" class="btn btn-outline-light" id="apkLocalSubmitBtn">' + I.icon("upload", 16) + " Save Local Preview Only</button>" +
       "</form></div></div>" +
       '<div class="admin-card">' +
       '<h2 style="margin-bottom:12px;">Attached APK &amp; Release Status</h2>' +
       (apkRows
         ? '<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>App / Game</th><th>Version</th><th>Size</th><th>Source</th><th>SHA-256</th><th>Actions</th></tr></thead><tbody>' + apkRows + "</tbody></table></div>"
-        : '<div class="empty-state" style="padding:32px 20px;"><h3>No Downloadable Apps or Games Yet</h3><p>Upload your first Android APK using the form above to automatically create and attach a release entry.</p></div>') +
+        : '<div class="empty-state" style="padding:32px 20px;"><h3>No Downloadable Apps or Games Yet</h3><p>Use <strong>Option 1 (GitHub Releases)</strong> above to publish your first Android APK live for everyone.</p></div>') +
       "</div>"
     );
   }
@@ -571,7 +581,15 @@
         "</div>" +
         '<div class="alert alert-info" style="margin-top:18px;margin-bottom:0;">' +
         '<span>Official Contact Email is configured in <code>js/config.js</code> (currently <strong class="mono">' + U.escapeHtml(cfg.officialEmail) + "</strong>).</span>" +
-        "</div></div>"
+        "</div>" +
+        '<hr style="border:0;border-top:1px solid var(--slate-200);margin:20px 0;" />' +
+        '<h3 style="font-size:1.05rem;margin-bottom:6px;">Sync Catalog Live to GitHub (One-Click Publish)</h3>' +
+        '<p class="text-muted-light" style="font-size:0.84rem;margin-bottom:10px;">Commits your current catalog directly to <code>data/catalog.json</code> on GitHub so every visitor sees your changes (~1 min).</p>' +
+        '<div id="syncGhStatus"></div>' +
+        '<form id="syncGhForm">' +
+        '<div class="field"><label for="sync-gh-token">GitHub Personal Access Token (Session Only)</label><input class="input" id="sync-gh-token" name="token" type="password" autocomplete="off" placeholder="ghp_..." required /></div>' +
+        '<button type="submit" class="btn btn-primary btn-sm" id="syncGhBtn">' + I.icon("upload", 15) + " Publish Catalog Live to GitHub</button>" +
+        "</form></div>"
       : '<div class="admin-card"><h2 style="margin-bottom:8px;">Workspace Info</h2><p class="text-muted-light" style="margin:0;">Catalog export/import and team member controls are restricted to the Owner role.</p></div>';
 
     return (
@@ -848,6 +866,31 @@
           });
         });
       }
+      var syncGhForm = document.getElementById("syncGhForm");
+      if (syncGhForm) {
+        syncGhForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var tok = syncGhForm.elements.token.value.trim();
+          var st = document.getElementById("syncGhStatus");
+          var btn = document.getElementById("syncGhBtn");
+          if (!tok) return;
+          btn.disabled = true;
+          btn.textContent = "Publishing to GitHub...";
+          syncCatalogToGitHub(state.catalog, tok, "Publish updated catalog.json from Team Workspace")
+            .then(function () {
+              syncGhForm.elements.token.value = "";
+              btn.disabled = false;
+              btn.innerHTML = I.icon("upload", 15) + " Publish Catalog Live to GitHub";
+              st.innerHTML = '<div class="alert alert-success">Published live to <code>data/catalog.json</code>! Everyone will see updates in ~1 minute.</div>';
+              UI.toast("Catalog published live to GitHub!");
+            })
+            .catch(function (err) {
+              btn.disabled = false;
+              btn.innerHTML = I.icon("upload", 15) + " Publish Catalog Live to GitHub";
+              st.innerHTML = '<div class="alert alert-error">' + U.escapeHtml(err.message) + "</div>";
+            });
+        });
+      }
       document.getElementById("changePwForm").addEventListener("submit", function (e) {
         e.preventDefault();
         var f = e.target;
@@ -1063,12 +1106,85 @@
     });
   }
 
+  function buildPublicCatalogJson(catalog) {
+    var clean = JSON.parse(JSON.stringify(catalog));
+    clean.updatedAt = new Date().toISOString();
+    // Strip device-local IndexedDB references so public visitors never get broken assets
+    clean.products = (clean.products || []).map(function (p) {
+      if (p.logo && p.logo.indexOf("idb:") === 0) p.logo = "";
+      p.screenshots = (p.screenshots || []).filter(function (s) { return s && s.indexOf("idb:") !== 0; });
+      p.promoImages = (p.promoImages || []).filter(function (s) { return s && s.indexOf("idb:") !== 0; });
+      if (p.apkFileRef && p.apkFileRef.indexOf("idb-apk:") === 0) {
+        p.apkFileRef = "";
+      }
+      return p;
+    });
+    clean.upcoming = (clean.upcoming || []).map(function (u) {
+      if (u.logo && u.logo.indexOf("idb:") === 0) u.logo = "";
+      if (u.poster && u.poster.indexOf("idb:") === 0) u.poster = "";
+      return u;
+    });
+    if (clean.dukaanHisaab) {
+      delete clean.dukaanHisaab.downloadUrl;
+      delete clean.dukaanHisaab.directFileUrl;
+      delete clean.dukaanHisaab.apkFileRef;
+      delete clean.dukaanHisaab.apkFileName;
+      delete clean.dukaanHisaab.apkSha256;
+      delete clean.dukaanHisaab.exeUrl;
+      delete clean.dukaanHisaab.apkUrl;
+    }
+    return JSON.stringify(clean, null, 2) + "\n";
+  }
+
+  function syncCatalogToGitHub(catalog, token, message) {
+    var repo = "game-rx/alfa-k-developer-group";
+    var url = "https://api.github.com/repos/" + repo + "/contents/data/catalog.json";
+    var headers = {
+      "Authorization": "Bearer " + token,
+      "Accept": "application/vnd.github+json",
+      "Content-Type": "application/json"
+    };
+    var contentStr = buildPublicCatalogJson(catalog);
+    var encoded = btoa(unescape(encodeURIComponent(contentStr)));
+    return fetch(url, { headers: headers }).then(function (res) {
+      if (res.status === 404) return null;
+      return res.json().then(function (data) {
+        if (!res.ok) throw new Error(data.message || "Could not read data/catalog.json on GitHub.");
+        return data.sha;
+      });
+    }).then(function (sha) {
+      var body = {
+        message: message || "Update catalog.json from Team Workspace",
+        content: encoded,
+        branch: "main"
+      };
+      if (sha) body.sha = sha;
+      return fetch(url, {
+        method: "PUT",
+        headers: headers,
+        body: JSON.stringify(body)
+      }).then(function (res) {
+        return res.json().then(function (data) {
+          if (!res.ok) throw new Error(data.message || "Could not commit data/catalog.json to GitHub.");
+          return data;
+        });
+      });
+    });
+  }
+
   function bindApkTabHandlers() {
     var targetSel = document.getElementById("apk-target");
     var newFields = document.getElementById("apkNewAppFields");
     if (targetSel && newFields) {
       targetSel.addEventListener("change", function () {
         newFields.style.display = targetSel.value === "__new__" ? "" : "none";
+      });
+    }
+    var ghTargetSel = document.getElementById("gh-target");
+    var ghNewFields = document.getElementById("ghNewAppFields");
+    if (ghTargetSel && ghNewFields) {
+      ghTargetSel.addEventListener("change", function () {
+        ghNewFields.style.display = ghTargetSel.value === "__new__" ? "" : "none";
       });
     }
 
@@ -1137,7 +1253,7 @@
           });
         }).catch(function (err) {
           submitBtn.disabled = false;
-          submitBtn.innerHTML = I.icon("upload", 16) + " Upload &amp; Attach APK";
+          submitBtn.innerHTML = I.icon("upload", 16) + " Save Local Preview Only";
           localAlert.innerHTML = '<div class="alert alert-error">' + U.escapeHtml(err.message) + "</div>";
         });
       });
@@ -1153,7 +1269,30 @@
         var token = ghForm.elements.token.value.trim();
         var targetId = ghForm.elements.targetId.value;
         var submitBtn = document.getElementById("apkGhSubmitBtn");
-        var targetProduct = state.catalog.products.find(function (p) { return p.id === targetId; });
+        var targetProduct = null;
+        if (targetId === "__new__") {
+          var newName = (ghForm.elements.newName.value || "").trim();
+          if (!newName) {
+            ghAlert.innerHTML = '<div class="alert alert-error">Please enter a name for the new App or Game.</div>';
+            return;
+          }
+          if (Store.isDukaanSlug(newName)) {
+            ghAlert.innerHTML = '<div class="alert alert-error">Dukaan Hisaab ERP is showcase-only and cannot have an APK.</div>';
+            return;
+          }
+          targetProduct = {
+            name: newName,
+            category: ghForm.elements.newCategory.value || "Android Apps",
+            platform: "Android",
+            shortDescription: (ghForm.elements.newDesc.value || "").trim() || "Official Android release from Alfa K Developer Group.",
+            description: (ghForm.elements.newDesc.value || "").trim() || "Official Android APK published by Alfa K Developer Group.",
+            published: true,
+            featured: true,
+            downloadStatus: "auto"
+          };
+        } else {
+          targetProduct = state.catalog.products.find(function (p) { return p.id === targetId; });
+        }
 
         if (!targetProduct || targetProduct.showcaseOnly) {
           ghAlert.innerHTML = '<div class="alert alert-error">Select a valid App or Game (not Dukaan Hisaab ERP).</div>';
@@ -1169,7 +1308,7 @@
         }
 
         submitBtn.disabled = true;
-        submitBtn.textContent = "Creating GitHub Release...";
+        submitBtn.textContent = "Step 1/3: Creating GitHub Release...";
         var repo = "game-rx/alfa-k-developer-group";
         var headers = {
           "Authorization": "Bearer " + token,
@@ -1194,7 +1333,7 @@
               return data;
             });
           }).then(function (release) {
-            submitBtn.textContent = "Uploading APK binary...";
+            submitBtn.textContent = "Step 2/3: Uploading APK binary...";
             var uploadBase = release.upload_url.split("{")[0];
             return fetch(uploadBase + "?name=" + encodeURIComponent(file.name), {
               method: "POST",
@@ -1210,22 +1349,28 @@
               });
             }).then(function (asset) {
               targetProduct.directFileUrl = asset.browser_download_url;
+              targetProduct.apkFileRef = "";
               targetProduct.apkFileName = asset.name;
               targetProduct.fileSize = U.formatFileSize(asset.size || file.size);
               targetProduct.version = tag.replace(/^v/i, "");
               targetProduct.releaseDate = new Date().toISOString().slice(0, 10);
+              var notes = (ghForm.elements.whatsNew.value || "").trim();
+              if (notes) targetProduct.whatsNew = notes;
               if (sha256) targetProduct.apkSha256 = sha256;
               return Store.saveProduct(targetProduct).then(function (cat) {
-                state.catalog = cat;
-                ghForm.elements.token.value = "";
-                UI.toast("APK published to GitHub Releases!");
-                renderDashboard();
+                submitBtn.textContent = "Step 3/3: Publishing catalog live...";
+                return syncCatalogToGitHub(cat, token, "Publish " + targetProduct.name + " " + tag + " APK").then(function () {
+                  state.catalog = cat;
+                  ghForm.elements.token.value = "";
+                  UI.toast("APK published LIVE for everyone! (~1 min to refresh GitHub Pages)");
+                  renderDashboard();
+                });
               });
             });
           });
         }).catch(function (err) {
           submitBtn.disabled = false;
-          submitBtn.innerHTML = I.icon("upload", 16) + " Upload APK to GitHub Releases";
+          submitBtn.innerHTML = I.icon("upload", 16) + " Upload APK &amp; Publish Live to Everyone";
           ghAlert.innerHTML = '<div class="alert alert-error">' + U.escapeHtml(err.message) + "</div>";
         });
       });
